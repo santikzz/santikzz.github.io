@@ -12,6 +12,7 @@ export type Quantized = {
 export type Group = { color: Rgb; members: number[] };
 
 const SAMPLE_SIZE = 50_000;
+const DIM = 0.25;
 
 const pack = (r: number, g: number, b: number) => (r << 16) | (g << 8) | b;
 const unpack = (c: number): Rgb => [(c >> 16) & 255, (c >> 8) & 255, c & 255];
@@ -57,11 +58,17 @@ export function countColors(data: Uint8ClampedArray) {
     return count;
 }
 
-export function recolor(data: Uint8ClampedArray, indices: Int16Array, colors: Rgb[]) {
+// clusters not in `highlight` are drawn as dark gray so the highlighted ones stand out
+export function recolor(data: Uint8ClampedArray, indices: Int16Array, colors: Rgb[], highlight: Uint8Array | null = null) {
     const out = new Uint8ClampedArray(data);
     for (let i = 0; i < indices.length; i++) {
         if (indices[i] < 0) continue;
         const c = colors[indices[i]];
+        if (highlight && !highlight[indices[i]]) {
+            const gray = (c[0] * 0.299 + c[1] * 0.587 + c[2] * 0.114) * DIM;
+            out[i * 4] = out[i * 4 + 1] = out[i * 4 + 2] = gray;
+            continue;
+        }
         out[i * 4] = c[0];
         out[i * 4 + 1] = c[1];
         out[i * 4 + 2] = c[2];
@@ -85,6 +92,12 @@ export function clusterColors(groups: Group[], size: number): Rgb[] {
     const colors: Rgb[] = new Array(size);
     for (const g of groups) for (const m of g.members) colors[m] = g.color;
     return colors;
+}
+
+export function clusterMask(groups: Group[], selected: number[], size: number) {
+    const mask = new Uint8Array(size);
+    for (const i of selected) for (const m of groups[i]?.members ?? []) mask[m] = 1;
+    return mask;
 }
 
 // null when the image has more than `limit` colors

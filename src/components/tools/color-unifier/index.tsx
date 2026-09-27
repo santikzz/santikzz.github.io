@@ -5,6 +5,7 @@ import SliderRow from "@/components/tools/sonus/slider-row";
 import { cn } from "@/lib/utils";
 import {
     clusterColors,
+    clusterMask,
     countColors,
     fromHex,
     initialGroups,
@@ -68,11 +69,9 @@ export default function ColorUnifier() {
     useEffect(() => {
         const canvas = canvasRef.current;
         if (!source || !quantized || !canvas) return;
-        const pixels = recolor(source.data, quantized.indices, clusterColors(groups, quantized.palette.length));
-        canvas.width = source.width;
-        canvas.height = source.height;
-        canvas.getContext("2d")?.putImageData(new ImageData(pixels, source.width, source.height), 0, 0);
-    }, [source, quantized, groups]);
+        const highlight = selected.length ? clusterMask(groups, selected, quantized.palette.length) : null;
+        paint(canvas, source, quantized, groups, highlight);
+    }, [source, quantized, groups, selected]);
 
     const counts = groups.map((g) => g.members.reduce((sum, m) => sum + (quantized?.counts[m] ?? 0), 0));
     const total = counts.reduce((a, b) => a + b, 0);
@@ -153,9 +152,13 @@ export default function ColorUnifier() {
         return () => window.removeEventListener("keydown", onKey);
     });
 
+    // painted on a fresh canvas so the selection highlight never ends up in the file
     const download = () => {
-        canvasRef.current?.toBlob((blob) => {
-            if (!blob || !source) return;
+        if (!source || !quantized) return;
+        const canvas = document.createElement("canvas");
+        paint(canvas, source, quantized, groups, null);
+        canvas.toBlob((blob) => {
+            if (!blob) return;
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
             link.href = url;
@@ -397,6 +400,14 @@ export default function ColorUnifier() {
             )}
         </div>
     );
+}
+
+function paint(canvas: HTMLCanvasElement, source: Source, quantized: Quantized, groups: Group[], highlight: Uint8Array | null) {
+    const colors = clusterColors(groups, quantized.palette.length);
+    const pixels = recolor(source.data, quantized.indices, colors, highlight);
+    canvas.width = source.width;
+    canvas.height = source.height;
+    canvas.getContext("2d")?.putImageData(new ImageData(pixels, source.width, source.height), 0, 0);
 }
 
 function percent(count: number, total: number) {
