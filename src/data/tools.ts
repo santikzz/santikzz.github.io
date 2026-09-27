@@ -16,4 +16,9 @@ export const tools: Tool[] = [
         name: "Sonus Playground",
         description: "Live audio playground.",
     },
+    {
+        slug: "color-unifier",
+        name: "Color Unifier",
+        description: "Merge similar shades in an image into one color.",
+    },
 ];
