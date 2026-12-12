@@ -61,7 +61,7 @@
       { "name": "hero-words", "value": "0.7s each, 0.06s stagger, 0.35s start; from y 14px, blur 6px, opacity 0", "purpose": "Headline words settle after the signature." },
       { "name": "hero-actions", "value": "0.7s at 0.8s delay; from y 12px, opacity 0", "purpose": "Lead sentence and pills follow the headline." },
       { "name": "signature-write", "value": "1100 viewBox units/s, 0.07s lift, ease cubic-bezier(0.45, 0, 0.55, 1), 0.25s start", "purpose": "The signature writes itself stroke by stroke in the hero." },
-      { "name": "reduced-motion", "value": "MotionConfig reducedMotion=user; no-JS style forces data-motion elements complete", "purpose": "Everything shows already drawn; the hero video does not play and the pause control is hidden." }
+      { "name": "reduced-motion", "value": "MotionConfig reducedMotion=user; no-JS style forces data-motion elements complete", "purpose": "Everything shows already drawn; the hero painting layers stay still and the falling leaves are hidden." }
     ],
     "breakpoints": [
       { "name": "sm", "value": "640px" },
@@ -137,7 +137,7 @@
   ],
   "narrative": {
     "northStar": "The Varnished Catalogue",
-    "overview": "The site opens on a Romantic dusk painting of the owner's own making: a hooded figure at a laptop, a domed city at the right, warm sky, ASCII shimmer on the paint. A looping video of that painting fills the first viewport, and the headline over it is the one place a book face speaks. The rest of the site is a catalogue of the record in a clean grotesque, set as compact ruled lists on three grounds: varnish black, parchment, and pure black for the portrait. The painting comes back once, as the sky behind the contact line, so the page closes where it opened.\n\nThe user pinned the direction with a reference site (obscura.website) and two of his own images. The reference sets composition, rhythm and finish only. Type, copy, pictures and code belong to this site. Lists are dense on purpose: one line per item on a hairline, so projects, tools, packages and posts can grow without a redesign. Sections stay calm around them, with wide margins and one idea each. Color appears in two small, fixed roles (lapis for the one action, amber for time) and nowhere else.\n\nThe varnish ground is the base. The `dark` class sits on the html element for every page. A section becomes parchment through the `paper` class, which re-scopes the color tokens for everything inside it. The about section sits on pure black so the portrait has no edge. The site gives its full content as HTML without JavaScript.",
+    "overview": "The site opens on a Romantic dusk painting of the owner's own making: a hooded figure at a laptop, a domed city at the right, warm sky, ASCII shimmer on the paint. That painting fills the first viewport in two layers, a far scene and a near tree and figure, that move apart with the pointer and the scroll, and the headline over it is the one place a book face speaks. The rest of the site is a catalogue of the record in a clean grotesque, set as compact ruled lists on three grounds: varnish black, parchment, and pure black for the portrait. The painting comes back once, as the sky behind the contact line, so the page closes where it opened.\n\nThe user pinned the direction with a reference site (obscura.website) and two of the owner's own images. The reference sets composition, rhythm and finish only. Type, copy, pictures and code belong to this site. Lists are dense on purpose: one line per item on a hairline, so projects, tools, packages and posts can grow without a redesign. Sections stay calm around them, with wide margins and one idea each. Color appears in two small, fixed roles (lapis for the one action, amber for time) and nowhere else.\n\nThe varnish ground is the base. The `dark` class sits on the html element for every page. A section becomes parchment through the `paper` class, which re-scopes the color tokens for everything inside it. The about section sits on pure black so the portrait has no edge. The site gives its full content as HTML without JavaScript.",
     "keyCharacteristics": [
       "Three grounds: varnish, parchment through the `paper` class, and pure black for the portrait section only.",
       "Sorts Mill Goudy for the hero headline only; Satoshi bold and semibold for every other heading, title and control.",
@@ -155,7 +155,7 @@
       { "name": "The Black Is For The Portrait Rule", "body": "Pure black is the ground of the portrait section only. Every other dark section is varnish.", "section": "colors" },
       { "name": "The One Serif Rule", "body": "Sorts Mill Goudy appears in the hero headline and nowhere else. Every other heading, title, wordmark and list entry is Satoshi. No italic headings.", "section": "typography" },
       { "name": "The Sentence Case Rule", "body": "Labels are short, sentence case and weight 600. No uppercase, no letter-spaced captions, no label placed above a display heading.", "section": "typography" },
-      { "name": "The Chrome Only Rule", "body": "Glass appears on the nav pill, its mobile menu and the hero secondary action. Content never sits on glass. The hero pause control is a solid button.", "section": "elevation" },
+      { "name": "The Chrome Only Rule", "body": "Glass appears on the nav pill, its mobile menu and the hero secondary action. Content never sits on glass.", "section": "elevation" },
       { "name": "The Scrim Rule", "body": "A picture with text on it gets a varnish scrim that fades from dense behind the text to clear over the subject. The hero scrim leaves the figure and the dome clear; the contact scrim runs left to right, under a top fade from the varnish above.", "section": "elevation" }
     ],
     "dos": [
@@ -172,7 +172,7 @@
     "donts": [
       "**Don't** use pastel colors or emojis anywhere.",
       "**Don't** use a translucent or low-opacity color as a background. The only exceptions are glass on the chrome and a scrim over a picture.",
-      "**Don't** put glass on cards, sections, rows, text blocks or the pause control.",
+      "**Don't** put glass on cards, sections, rows or text blocks.",
       "**Don't** use Sorts Mill Goudy outside the hero headline, and don't set a heading in italic.",
       "**Don't** use pure black for any section other than the portrait.",
       "**Don't** add scroll reveals or a second entrance animation. The hero entrance is the only one.",

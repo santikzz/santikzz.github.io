@@ -181,9 +181,9 @@ components:
 
 **Creative North Star: "The Varnished Catalogue"**
 
-The site opens on a Romantic dusk painting of the owner's own making: a hooded figure at a laptop, a domed city at the right, warm sky, ASCII shimmer on the paint. A looping video of that painting fills the first viewport, and the headline over it is the one place a book face speaks. The rest of the site is a catalogue of the record in a clean grotesque, set as compact ruled lists on three grounds: varnish black, parchment, and pure black for the portrait. The painting comes back once, as the sky behind the contact line, so the page closes where it opened.
+The site opens on a Romantic dusk painting of the owner's own making: a hooded figure at a laptop, a domed city at the right, warm sky, ASCII shimmer on the paint. That painting fills the first viewport in two layers, a far scene and a near tree and figure, that move apart with the pointer and the scroll, and the headline over it is the one place a book face speaks. The rest of the site is a catalogue of the record in a clean grotesque, set as compact ruled lists on three grounds: varnish black, parchment, and pure black for the portrait. The painting comes back once, as the sky behind the contact line, so the page closes where it opened.
 
-The user pinned the direction with a reference site (obscura.website) and two of his own images. The reference sets composition, rhythm and finish only. Type, copy, pictures and code belong to this site. Lists are dense on purpose: one line per item on a hairline, so projects, tools, packages and posts can grow without a redesign. Sections stay calm around them, with wide margins and one idea each. Color appears in two small, fixed roles (lapis for the one action, amber for time) and nowhere else.
+The user pinned the direction with a reference site (obscura.website) and two of the owner's own images. The reference sets composition, rhythm and finish only. Type, copy, pictures and code belong to this site. Lists are dense on purpose: one line per item on a hairline, so projects, tools, packages and posts can grow without a redesign. Sections stay calm around them, with wide margins and one idea each. Color appears in two small, fixed roles (lapis for the one action, amber for time) and nowhere else.
 
 The varnish ground is the base. The `dark` class sits on the html element for every page. A section becomes parchment through the `paper` class, which re-scopes the color tokens for everything inside it. The about section sits on pure black so the portrait has no edge. The site gives its full content as HTML without JavaScript.
 
@@ -209,9 +209,9 @@ A warm, low-chroma earth palette under varnish, with two saturated accents that 
 ### Neutral
 - **Varnish** (`varnish`): the page ground, the hero fallback, the notes section and the base of every scrim.
 - **Portrait Black** (`portrait-black`): the ground of the about section only, so the portrait melts into it with no frame. The varnish text, hairline and amber tokens apply on it unchanged.
-- **Varnish Raised** (`varnish-raised`): card and popover surface, the solid fallback for glass, the hero pause control, contact icon hover and code blocks.
+- **Varnish Raised** (`varnish-raised`): card and popover surface, the solid fallback for glass, contact icon hover and code blocks.
 - **Varnish Muted** (`varnish-muted`): the empty frame behind a project thumbnail and the hover fill of a line pill.
-- **Varnish Secondary / Accent** (`varnish-secondary`, `varnish-accent`): quiet hover fills, such as the hero pause control.
+- **Varnish Secondary / Accent** (`varnish-secondary`, `varnish-accent`): quiet hover fills.
 - **Varnish Hairline** (`varnish-hairline`): every rule, row divider and thumbnail ring on varnish and on black.
 - **Bone** (`bone`): body text on varnish, and the tint of the stack brand icons.
 - **Ash** (`ash`): secondary text, meta lines, summaries and row icons.
@@ -288,7 +288,7 @@ Glass is the single material with depth. It blurs and darkens what is behind it 
 - **Glass float** (`0 16px 32px -20px rgb(0 0 0 / 0.7)`): lifts the nav pill off the page. Glass only.
 
 ### Named Rules
-**The Chrome Only Rule.** Glass appears on the nav pill, its mobile menu and the hero secondary action. Content never sits on glass. The hero pause control is a solid button.
+**The Chrome Only Rule.** Glass appears on the nav pill, its mobile menu and the hero secondary action. Content never sits on glass.
 
 **The Scrim Rule.** A picture with text on it gets a varnish scrim that fades from dense behind the text to clear over the subject. The hero scrim leaves the figure and the dome clear; the contact scrim runs left to right, under a top fade from the varnish above.
 
@@ -307,7 +307,7 @@ Calm, round and firm under the finger.
 - **Line:** 1px hairline border, ground text color, no fill, a 16px arrow after the label. Used for "All projects" and "All posts".
 - **Glass:** the hero "See the work" pill sits inside the hero lens.
 - **Hover / Press:** on fine pointers the primary lifts to Lapis Lit and the line pill fills with the muted token, 200ms. A press scales to 0.97 in 160ms on the shared ease-out. Focus shows a 2px ring at 3px offset.
-- **Icon:** 44px round. The hero pause control has a solid Varnish Raised fill and turns Varnish Accent on hover. Contact social icons have no fill until hover, then Varnish Raised.
+- **Icon:** 44px round. Contact social icons have no fill until hover, then Varnish Raised.
 
 ### Icons
 - **Line icons:** lucide, 16px inside pills and for row arrows, 20px when they lead a row. Row icons use the muted text color.
@@ -338,7 +338,7 @@ On the black about ground: a 20px lucide icon, the role in semibold with the org
 The owner's handwritten signature, traced into SVG strokes. In the hero it writes itself stroke by stroke at about the pace of a pen (1100 viewBox units per second, a 0.07s lift between strokes). In the footer it is shown complete.
 
 ### Hero Entrance
-The one choreographed motion on the site. The signature writes first. The headline words then settle in order (0.7s each, 0.06s apart, starting at 0.35s; from 14px lower and 6px blur). The lead and the actions follow at 0.8s. All of it uses the ease-out `cubic-bezier(0.23, 1, 0.32, 1)`. The painting video loops behind it, with a pause control at the bottom right. With reduced motion the signature and words show complete, the video does not play and the pause control is hidden. Without JavaScript everything shows complete.
+The one choreographed motion on the site. The signature writes first. The headline words then settle in order (0.7s each, 0.06s apart, starting at 0.35s; from 14px lower and 6px blur). The lead and the actions follow at 0.8s. All of it uses the ease-out `cubic-bezier(0.23, 1, 0.32, 1)`. Behind it the two painting layers move apart with the pointer (spring, far layer 12px, near layer 36px) and the scroll (far layer lags, near layer leads). A few small leaves drop from the top of the tree crown and drift on the wind, drawn in warm sunset tones and moving with the near layer. With reduced motion the signature and words show complete, the layers stay still and the leaves are hidden. Without JavaScript everything shows complete.
 
 ### Post Body
 Markdown on parchment at 68ch: 1.25em between blocks, Satoshi bold headings, lapis underlined links, muted blockquotes behind a hairline, code blocks on Varnish Raised.
@@ -359,7 +359,7 @@ Markdown on parchment at 68ch: 1.25em between blocks, Satoshi bold headings, lap
 ### Don't:
 - **Don't** use pastel colors or emojis anywhere.
 - **Don't** use a translucent or low-opacity color as a background. The only exceptions are glass on the chrome and a scrim over a picture.
-- **Don't** put glass on cards, sections, rows, text blocks or the pause control.
+- **Don't** put glass on cards, sections, rows or text blocks.
 - **Don't** use Sorts Mill Goudy outside the hero headline, and don't set a heading in italic.
 - **Don't** use pure black for any section other than the portrait.
 - **Don't** add scroll reveals or a second entrance animation. The hero entrance is the only one.

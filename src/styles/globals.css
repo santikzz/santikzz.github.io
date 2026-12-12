@@ -350,3 +350,40 @@
 
 
 
+
+/* hero leaves: the outer span drops from the tree crown and drifts with the wind, the inner leaf tumbles */
+@keyframes leaf-fall {
+  0% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.95;
+  }
+  45% {
+    translate: calc(var(--drift) * 0.55) 34cqh;
+  }
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    translate: var(--drift) 85cqh;
+    opacity: 0;
+  }
+}
+
+@keyframes leaf-sway {
+  0%,
+  100% {
+    transform: translateX(-8px) rotate(-30deg) scaleY(1);
+  }
+  50% {
+    transform: translateX(8px) rotate(40deg) scaleY(0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf {
+    display: none;
+  }
+}
