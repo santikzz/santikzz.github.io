@@ -181,7 +181,7 @@ components:
 
 **Creative North Star: "The Varnished Catalogue"**
 
-The site opens on a Romantic dusk painting of the owner's own making: a hooded figure at a laptop, a domed city at the right, warm sky, ASCII shimmer on the paint. That painting fills the first viewport in two layers, a far scene and a near tree and figure, that move apart with the pointer and the scroll, and the headline over it is the one place a book face speaks. The rest of the site is a catalogue of the record in a clean grotesque, set as compact ruled lists on three grounds: varnish black, parchment, and pure black for the portrait. The painting comes back once, as the sky behind the contact line, so the page closes where it opened.
+The site opens on a Romantic dusk painting of the owner's own making: a hooded figure at a laptop, a domed city at the right, warm sky, ASCII shimmer on the paint. That painting fills the first viewport in two layers, a far scene and a near tree and figure, that move apart with the pointer and the scroll, and the headline over it is the one place a book face speaks. The rest of the site is a catalogue of the record in a clean grotesque, set as compact ruled lists on three grounds: varnish black, parchment, and pure black for the portrait. A black and white scanline picture of a stone angel sits behind the contact line and closes the page.
 
 The user pinned the direction with a reference site (obscura.website) and two of the owner's own images. The reference sets composition, rhythm and finish only. Type, copy, pictures and code belong to this site. Lists are dense on purpose: one line per item on a hairline, so projects, tools, packages and posts can grow without a redesign. Sections stay calm around them, with wide margins and one idea each. Color appears in two small, fixed roles (lapis for the one action, amber for time) and nowhere else.
 
@@ -269,7 +269,7 @@ Text that sits on the painting uses fixed warm inks, because the tokens of the g
 
 The container is 1280px wide with 24px gutters, 32px from lg. Sections stack full width; each pads 96px top and bottom, 128px from md, and the contact section opens to 160px at md. Inner-page list sections pad 64px to 96px or 80px to 112px. A section headline sits 48px above its list.
 
-The home ground order is fixed: the painting (hero), parchment (work), black (about), parchment (tools and packages), varnish (engineering notes), then the painting again, cropped to its sky with a top fade from varnish (contact). Inner pages alternate the same way: varnish page header, then parchment and varnish list sections.
+The home ground order is fixed: the painting (hero), parchment (work), black (about), parchment (tools and packages), varnish (engineering notes), then a black and white scanline picture of a stone angel in a cemetery, with a top fade from varnish (contact). Inner pages alternate the same way: varnish page header, then parchment and varnish list sections.
 
 Lists are full width and one line per item, so they hold many entries. A project row is a four-column grid: a 96px thumbnail, the name and summary, the provenance line, and an arrow. On small screens the thumbnail shrinks to 72px and the provenance drops under the name. Tool and package rows sit in two columns with 64px between them from md. A post row puts the date in an 8rem left column from sm.
 
@@ -281,7 +281,7 @@ Breakpoints are the Tailwind defaults: sm 640px, md 768px, lg 1024px. The nav li
 
 The system is flat. Depth comes from the painting behind the page and from the glass chrome above it, not from shadows on content. Sections, rows and text blocks carry no shadow; a project thumbnail has only a 1px hairline ring.
 
-Glass is the single material with depth. It blurs and darkens what is behind it over a thin varnish tint (tint 0.28, blur 18px, saturate 170%, brightness 0.62), with inset light rims and one soft drop shadow. In Chromium the glass also refracts: an SVG displacement map bends the backdrop along a 14px rim. The blur stays at 18px, so large type under the nav does not read through. The hero lens is clearer than the nav, so the painting shows through: tint 0.18, brightness 0.8 and blur 8px, set through the `--glass-brightness` and `--glass-blur` variables. When the visitor asks for reduced transparency, or the browser has no backdrop filter, glass becomes solid Varnish Raised.
+Glass is the single material with depth, built like iOS liquid glass. A backdrop layer dims what is behind it over a thin varnish tint (tint 0.28, blur 3px, saturate 170%, brightness 0.62). An SVG displacement filter on that layer bends the backdrop along an 18px rim like a lens, and works in every current browser. A bright top left edge, a soft inner glow and one soft drop shadow finish it. The hero lens is clearer than the nav, so the painting shows through: tint 0.18, brightness 0.8 and blur 1px, set through the `--glass-tint`, `--glass-brightness` and `--glass-blur` variables. Without backdrop filter support, glass becomes solid Varnish Raised. The owner asked for glass to stay on under reduced transparency.
 
 ### Shadow Vocabulary
 - **Glass rim** (`inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 -1px 0 rgb(255 255 255 / 0.06), inset 0 0 0 1px rgb(255 255 255 / 0.1)`): the light edge of glass. Glass only.
@@ -352,7 +352,7 @@ Markdown on parchment at 68ch: 1.25em between blocks, Satoshi bold headings, lap
 - **Do** list projects, tools, packages and posts as compact one-line rows on hairlines, led by a thumbnail, an icon or a date.
 - **Do** use lucide line icons at 16px to 20px in the muted text color.
 - **Do** use pill controls: lapis for the one action, line pills for "see all" links.
-- **Do** keep glass on the chrome and give it a solid fallback for reduced transparency.
+- **Do** keep glass on the chrome and give it a solid fallback for browsers without backdrop filter.
 - **Do** put a varnish scrim between a picture and any text on it, and keep the subject of the picture clear.
 - **Do** show everything complete under reduced motion and without JavaScript.
 

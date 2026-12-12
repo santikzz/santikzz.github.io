@@ -179,7 +179,7 @@ export default function SectionHero() {
                                 Email me
                             </a>
                             {/* the hero lens: clearer than the nav, so the painting shows through */}
-                            <Glass className="rounded-full bg-[rgb(20_19_15/0.18)] [--glass-blur:8px] [--glass-brightness:0.8]">
+                            <Glass className="rounded-full [--glass-tint:rgb(20_19_15/0.18)] [--glass-blur:1px] [--glass-brightness:0.8]">
                                 <Link href="/projects" className="pill">
                                     See the work
                                     <ArrowRight className="size-4" />

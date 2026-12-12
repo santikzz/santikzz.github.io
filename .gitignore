@@ -42,7 +42,4 @@ next-env.d.ts
 summary.txt
 .playwright-mcp
 /*.jpeg
-# source GIFs for the hero video, over the GitHub 100 MB file limit
-/public/assets/ascii-magic-3.gif
-/public/assets/ascii-magic-6.gif
-/public/assets/ascii-magic-7.gif
+/public/assets/.ignore

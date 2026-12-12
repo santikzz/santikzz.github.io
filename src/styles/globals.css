@@ -190,31 +190,43 @@
 @layer components {
   /* liquid glass, chrome only: the nav, its menu and the hero controls */
   .glass {
+    --glass-tint: rgb(20 19 15 / 0.28);
     --glass-brightness: 0.62;
-    --glass-blur: 18px;
+    --glass-blur: 3px;
     position: relative;
-    background-color: rgb(20 19 15 / 0.28);
+    isolation: isolate;
     color: #f1eadb;
+    box-shadow: 0 16px 32px -20px rgb(0 0 0 / 0.7);
+  }
+
+  /* the backdrop layer: dimmed, lightly blurred and bent at the rim by the svg filter from glass.tsx */
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-color: var(--glass-tint);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%) brightness(var(--glass-brightness));
     backdrop-filter: blur(var(--glass-blur)) saturate(170%) brightness(var(--glass-brightness));
+    filter: var(--glass-filter, none);
+  }
+
+  /* the rim: a bright top left edge and a soft inner glow */
+  .glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.3),
-      inset 0 -1px 0 rgb(255 255 255 / 0.06),
-      inset 0 0 0 1px rgb(255 255 255 / 0.1),
-      0 16px 32px -20px rgb(0 0 0 / 0.7);
+      inset 2px 2px 0 -2px rgb(255 255 255 / 0.7),
+      inset 0 0 3px 1px rgb(255 255 255 / 0.35);
   }
 
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .glass {
+    .glass::before {
       background-color: #1c1a15;
-    }
-  }
-
-  @media (prefers-reduced-transparency: reduce) {
-    .glass {
-      background-color: #1c1a15;
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
     }
   }
 
