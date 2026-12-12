@@ -31,8 +31,8 @@ Santiago is a full stack engineer who is also the co-founder and CTO of Nebula S
 Current routes:
 
 - `/` home: hero, about, selected work, writing
-- `/projects` and `/projects/[slug]`: ten projects, each marked `client` or `personal`
-- `/packages`: three open source packages
+- `/projects` and `/projects/[slug]`: sixteen projects, each marked `client`, `product` (an own product of Nebula Solutions) or `personal`
+- `/packages`: removed. `/tools` lists the tools, packages, repositories and agent skills
 - `/tools`: an index for three tool apps (Schema Form Sandbox, Sonus Playground, Color Unifier)
 - `/blog`: a list page. There are no posts and no post page.
 
@@ -58,7 +58,7 @@ Not decided:
 
 ## Brand Commitments
 
-- Name: Santiago Bugnón. Contact: hello@santikzz.dev.
+- Name: Santiago Bugnón. Contact: santibugnon86@gmail.com.
 - Assets: the handwritten signature (`public/assets/signature.png`) and the head portrait (`public/assets/me.png`).
 - Visual constraints that the user made binding:
   - A Renaissance or Romanticism style.
@@ -69,10 +69,11 @@ Not decided:
 
 ## Evidence on Hand
 
-- Ten projects with screenshots in `public/assets/screenshots/`, data in `src/data/projects.ts`.
-- Three packages in `src/data/packages.ts` and three tools in `src/data/tools.ts`.
+- Sixteen projects with screenshots in `public/assets/screenshots/`, data in `src/data/projects.ts`.
+- Three tools in `src/data/tools.ts`. Packages, repositories and agent skills in `src/data/open-source.ts`.
+- Outcome figures for the Nebula Solutions projects (the `result` field). The source is the case studies on nebulasolutions.com.ar, read on 2026-12-12.
 - Roles, education, certifications and principles in `src/data/experience.ts`. The current pages do not show this data.
-- Absent: posts, testimonials, client quotes, metrics and a CV file. Do not invent them.
+- Absent: posts, testimonials, client quotes, a CV file and any metric that the Nebula Solutions case studies do not give. Do not invent them.
 
 ## Product Principles
 

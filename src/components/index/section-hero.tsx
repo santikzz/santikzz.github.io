@@ -152,14 +152,15 @@ export default function SectionHero() {
                 <div className="max-w-2xl">
                     <Signature draw className="w-48 text-[#f1eadb] sm:w-60" />
 
-                    <h1 className="mt-8 font-display text-[clamp(2.5rem,min(6.4vw,9.6vh),5.5rem)] leading-[1.02] tracking-[-0.02em]">
+                    {/* the tagline is the largest text, but the heading of the page is the line that names the person */}
+                    <p className="mt-8 font-display text-[clamp(2.5rem,min(6.4vw,9.6vh),5.5rem)] leading-[1.02] tracking-[-0.02em]">
                         <span className="block text-balance text-[#b9ae9a]">
                             <Words words={quiet} offset={0} />
                         </span>
                         <span className="block text-balance text-[#f6efe1]">
                             <Words words={bright} offset={quiet.length} />
                         </span>
-                    </h1>
+                    </p>
 
                     <motion.div
                         data-motion
@@ -167,14 +168,14 @@ export default function SectionHero() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.7, delay: 0.8, ease: EASE }}
                     >
-                        <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#ded5c3]">
+                        <h1 className="mt-6 max-w-xl text-lg leading-relaxed text-[#ded5c3]">
                             <strong className="font-semibold text-white">Santiago Bugnón.</strong>{" "}
                             Full stack engineer, co-founder &amp; CTO at Nebula Solutions, and independent security
                             researcher.
-                        </p>
+                        </h1>
 
                         <div className="mt-8 flex flex-wrap items-center gap-3">
-                            <a href="mailto:hello@santikzz.dev" className="pill pill-primary">
+                            <a href="mailto:santibugnon86@gmail.com" className="pill pill-primary">
                                 <Mail className="size-4" />
                                 Email me
                             </a>

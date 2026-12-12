@@ -1,7 +1,7 @@
-import Head from "next/head";
 import Link from "next/link";
 import type { GetStaticPaths, GetStaticProps } from "next";
 import { ArrowLeft } from "lucide-react";
+import Seo, { SITE_URL, absoluteUrl, personRef } from "@/components/seo";
 import { getAllPosts, getPost, type PostMeta } from "@/lib/posts";
 import { formatDate } from "@/lib/utils";
 
@@ -17,12 +17,40 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => ({
 });
 
 export default function PostPage({ meta, html }: Props) {
+    const url = absoluteUrl(`/blog/${meta.slug}`);
+
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BlogPosting",
+                "@id": `${url}#article`,
+                mainEntityOfPage: url,
+                headline: meta.title,
+                description: meta.summary,
+                datePublished: meta.date,
+                keywords: meta.tags.join(", "),
+                author: personRef,
+                isPartOf: { "@id": `${SITE_URL}/#website` },
+            },
+            {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                    { "@type": "ListItem", position: 1, name: "Writing", item: absoluteUrl("/blog") },
+                    { "@type": "ListItem", position: 2, name: meta.title },
+                ],
+            },
+        ],
+    };
+
     return (
         <>
-            <Head>
-                <title>{`${meta.title} - Santiago Bugnón`}</title>
-                {meta.summary && <meta name="description" content={meta.summary} />}
-            </Head>
+            <Seo
+                title={meta.title}
+                description={meta.summary || meta.title}
+                publishedTime={meta.date}
+                jsonLd={jsonLd}
+            />
 
             <article className="paper min-h-svh">
                 <div className="mx-auto max-w-3xl px-6 pt-40 pb-24 md:pt-48 md:pb-32">

@@ -12,7 +12,7 @@ const elsewhere = [
     { href: "https://github.com/santikzz", label: "GitHub" },
     { href: "https://www.linkedin.com/in/santiago-bugnon", label: "LinkedIn" },
     { href: "https://www.npmjs.com/~santikzz", label: "npm" },
-    { href: "mailto:hello@santikzz.dev", label: "hello@santikzz.dev" },
+    { href: "mailto:santibugnon86@gmail.com", label: "santibugnon86@gmail.com" },
 ];
 
 const linkClass = "text-sm text-muted-foreground transition-colors hover:text-foreground";

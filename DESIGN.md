@@ -271,7 +271,7 @@ The container is 1280px wide with 24px gutters, 32px from lg. Sections stack ful
 
 The home ground order is fixed: the painting (hero), parchment (work), black (about), parchment (tools and packages), varnish (engineering notes), then a black and white scanline picture of a stone angel in a cemetery, with a top fade from varnish (contact). Inner pages alternate the same way: varnish page header, then parchment and varnish list sections.
 
-Lists are full width and one line per item, so they hold many entries. A project row is a four-column grid: a 96px thumbnail, the name and summary, the provenance line, and an arrow. On small screens the thumbnail shrinks to 72px and the provenance drops under the name. Tool and package rows sit in two columns with 64px between them from md. A post row puts the date in an 8rem left column from sm.
+Lists are compact rows on hairlines, so they hold many entries. From lg the project list takes 7 of 12 columns and one 16:10 plate takes the other 5; the plate sticks under the nav. Below lg there is no plate and each row leads with a thumbnail (96px, 72px on small screens), with the outcome and the provenance under the name. The open source ledger is one list in four groups; from md each group has its label in a 3-column gutter and its rows in the other 9. A post row puts the date in an 8rem left column from sm.
 
 The about section is a 12-column grid: the portrait takes 5 columns and sticks under the nav from md, the text takes 7. Inner pages open with a page header that clears the floating nav (160px top, 192px from md). Project and post pages narrow to an 896px or 768px reading column.
 
@@ -320,19 +320,25 @@ Calm, round and firm under the finger.
 - **Mobile:** below md the links hide behind a 44px menu button. The menu opens as a second glass panel with 48px rows and a full-width lapis pill.
 
 ### Project Row
-One line per project on a hairline. A 16:10 thumbnail at 96px, then the name in semibold with a one-line truncated summary under it, then the provenance line, then a small up-right arrow. On hover the name underlines and the arrow nudges up and right. The home page shows six; the projects page lists all, grouped by client and personal.
+One row per project on a hairline. At the left, the name in semibold with a one-line summary under it. At the right, the outcome in medium weight (when the project has one) over the provenance line, then a small up-right arrow. On hover the name underlines and the arrow nudges up and right. The home page shows six; the projects page lists all in two groups, Nebula Solutions and personal.
+
+### Project Plate
+One picture for the whole list, from lg only: 16:10, 12px radius, hairline ring, no caption. It shows the row under the pointer or the keyboard focus, and the first row at the start. The new picture fades in on top in 200ms and the old one leaves after it. It is the only large picture in a list; rows never become plates.
 
 ### Provenance Line (Meta)
-"Client · flag · 2025": type, country flag and the year in amber, in 0.875rem tabular figures, separated by middle dots. Every project uses it in the same order.
+"Client · flag · 2025": type, country flag and the year in amber, in 0.875rem tabular figures, separated by middle dots. The type is Client, Nebula product or Personal. Every project uses the same order; a project with no known year shows no year.
 
 ### Tool and Package Rows
-The same one-line row without a thumbnail: a 20px icon (a lucide icon per tool, the registry mark per package), the name and a short description, and the arrow. Each list sits under a sentence-case label.
+The same row without a thumbnail: a 20px icon (a lucide icon per tool, the npm or GitHub mark for the rest), the name and a short description, the main language in the muted color, and the arrow. The rows sit in four groups: Tools, Packages, Repositories and Agent skills. Each group has a sentence-case label with one muted line under it.
+
+### Stack List
+On the black about ground: five labeled lines (Languages, Web, Data, Infrastructure, Tooling). The label is muted, in a 7rem left column from sm; each entry is a 16px simpleicons mark tinted bone and its name.
 
 ### Post Row
 The date in amber in an 8rem left column, then the title in semibold, a summary capped at 65ch, and the tags as a plain comma list. The home page shows the three latest; the writing page shows all.
 
 ### Experience Row
-On the black about ground: a 20px lucide icon, the role in semibold with the organization in the muted color, the period in amber at the right, and one paragraph under it.
+On the black about ground: the company logo at 40px with a 9.6px radius and a hairline ring, then the company in semibold at the left and the role in the muted color at the right. The period sits under the company in amber, and one paragraph follows.
 
 ### Signature
 The owner's handwritten signature, traced into SVG strokes. In the hero it writes itself stroke by stroke at about the pace of a pen (1100 viewBox units per second, a 0.07s lift between strokes). In the footer it is shown complete.

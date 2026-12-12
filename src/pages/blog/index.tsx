@@ -1,7 +1,7 @@
-import Head from "next/head";
 import type { GetStaticProps } from "next";
 import PageHeader from "@/components/layout/page-header";
 import { PostList } from "@/components/index/section-writing";
+import Seo from "@/components/seo";
 import { getAllPosts, type PostMeta } from "@/lib/posts";
 
 const description =
@@ -14,10 +14,8 @@ export const getStaticProps: GetStaticProps<{ posts: PostMeta[] }> = async () =>
 export default function Blog({ posts }: { posts: PostMeta[] }) {
     return (
         <>
-            <Head>
-                <title>Writing - Santiago Bugnón</title>
-                <meta name="description" content={description} />
-            </Head>
+            {/* an empty list is not worth a place in search results */}
+            <Seo title="Writing" description={description} noindex={posts.length === 0} />
 
             <PageHeader title="Writing">{description}</PageHeader>
 

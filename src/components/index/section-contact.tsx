@@ -30,9 +30,9 @@ export default function SectionContact() {
                 </h2>
 
                 <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-6">
-                    <a href="mailto:hello@santikzz.dev" className="pill pill-primary">
+                    <a href="mailto:santibugnon86@gmail.com" className="pill pill-primary">
                         <Mail className="size-4" />
-                        hello@santikzz.dev
+                        santibugnon86@gmail.com
                     </a>
 
                     <ul className="flex items-center gap-2">

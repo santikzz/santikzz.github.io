@@ -1,10 +1,10 @@
-import Head from "next/head";
 import Link from "next/link";
 import type { GetStaticPaths, GetStaticProps } from "next";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "@/data/projects";
 import ProjectCarousel, { type CarouselItem } from "@/components/projects/project-carousel";
 import ProjectMeta from "@/components/projects/project-meta";
+import Seo, { absoluteUrl, personRef } from "@/components/seo";
 
 function youtubeEmbedUrl(url: string) {
     const match = url.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/)([\w-]{11})/);
@@ -29,12 +29,48 @@ export default function ProjectDetailPage({ project }: { project: Project }) {
         ...(project.video ? [{ type: "video", src: project.video } as CarouselItem] : []),
     ];
 
+    const url = absoluteUrl(`/projects/${project.slug}`);
+    const image = absoluteUrl(project.image);
+
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CreativeWork",
+                "@id": `${url}#project`,
+                url,
+                name: project.title,
+                description: project.description,
+                image,
+                keywords: project.stack.join(", "),
+                dateCreated: project.year,
+                // a personal project is my own work. on the studio projects I am one of the people who built it.
+                [project.type === "personal" ? "creator" : "contributor"]: personRef,
+            },
+            {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                    { "@type": "ListItem", position: 1, name: "Work", item: absoluteUrl("/projects") },
+                    { "@type": "ListItem", position: 2, name: project.title },
+                ],
+            },
+        ],
+    };
+
     return (
         <>
-            <Head>
-                <title>{`${project.title} - Santiago Bugnón`}</title>
-                <meta name="description" content={project.summary} />
-            </Head>
+            <Seo
+                title={`${project.title}: ${project.summary.replace(/\.$/, "")}`}
+                description={[
+                    project.summary,
+                    project.result && `${project.result}.`,
+                    `Built with ${project.stack.join(", ")}.`,
+                ]
+                    .filter(Boolean)
+                    .join(" ")}
+                image={{ src: image, alt: `Screenshot of ${project.title}` }}
+                jsonLd={jsonLd}
+            />
 
             <section className="mx-auto max-w-4xl px-6 pt-36 pb-24 md:pt-44 md:pb-32 lg:px-8">
                 <Link
@@ -52,6 +88,7 @@ export default function ProjectDetailPage({ project }: { project: Project }) {
                 <p className="mt-4 text-sm text-muted-foreground">{project.stack.join(", ")}</p>
 
                 <p className="mt-6 text-lg text-muted-foreground leading-relaxed">{project.summary}</p>
+                {project.result && <p className="mt-2 font-medium tabular-nums">{project.result}</p>}
 
                 <div className="mt-6">
                     <ProjectCarousel items={items} title={project.title} />

@@ -44,7 +44,7 @@ export default function Navbar() {
                     ))}
                 </nav>
 
-                <a href="mailto:hello@santikzz.dev" className="pill pill-primary hidden h-10 px-5 text-sm md:inline-flex">
+                <a href="mailto:santibugnon86@gmail.com" className="pill pill-primary hidden h-10 px-5 text-sm md:inline-flex">
                     <Mail className="size-4" />
                     Email me
                 </a>
@@ -75,7 +75,7 @@ export default function Navbar() {
                                 {link.label}
                             </Link>
                         ))}
-                        <a href="mailto:hello@santikzz.dev" className="pill pill-primary mt-2">
+                        <a href="mailto:santibugnon86@gmail.com" className="pill pill-primary mt-2">
                             Email me
                         </a>
                     </nav>

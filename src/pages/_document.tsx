@@ -15,6 +15,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','${GTM_ID}');`,
                     }}
                 />
+                <link rel="icon" href="/favicon.ico" sizes="64x64" />
+                <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+                <meta name="theme-color" content="#14130f" />
                 <link
                     rel="preload"
                     href="/fonts/sorts-mill-goudy-400-latin.woff2"

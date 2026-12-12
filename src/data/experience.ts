@@ -1,21 +1,33 @@
+// source: the experience section of my LinkedIn profile, read on 2026-12-12
 export const experience = [
     {
+        period: "2026  - Present",
+        role: "Senior Full Stack Developer & AI Engineer",
+        org: "The Red Guild",
+        logo: "/assets/the_red_guild_logo.jpg",
+        body: "Contract role, hybrid. Full stack development and AI engineering, with UI and UX design.",
+    },
+    {
+        period: "2026  - Present",
+        role: "Senior Full Stack Developer",
+        org: "LYNXIT",
+        logo: "/assets/lynxit_solucionesdigitales_logo.jpg",
+        body: "Full time, remote. I build integrations with fintech, stock market and market data APIs: price feeds and external financial services. I automate the data exchange between internal systems and external providers.",
+    },
+    {
         period: "2024  - Present",
-        role: "Co-founder & CTO",
+        role: "Co-founder, CTO & Senior Fullstack & AI Engineer",
         org: "Nebula Solutions",
-        body: "Co-founded a boutique software studio. Lead engineering, architecture and the technical hiring bar across every client engagement. We ship production software for founders and growing teams, from marketing sites to multi-tenant SaaS.",
+        url: "https://nebulasolutions.com.ar",
+        logo: "/assets/1737218215399.jpg",
+        body: "Software studio building 20+ SaaS products and AI-powered platforms for clients in Argentina, the US and Europe. Lead engineer on every project: I own architecture, write most of the code and lead delivery.",
     },
     {
-        period: "2023  - Present",
-        role: "Freelance Full Stack Developer",
-        org: "Independent",
-        body: "Designing and building dynamic, responsive web applications across the stack with React, Next.js, TanStack Start and Laravel. Focused on performance, accessibility, security and clean architecture.",
-    },
-    {
-        period: "2022  - Present",
-        role: "Independent Security Researcher",
-        org: "Pentesting & ethical hacking",
-        body: "Web application pentesting, vulnerability research and responsible disclosure. Day to day work mixes manual exploitation, source review and automation against my own and client targets.",
+        period: "2020  - 2021",
+        role: "Full Stack Developer",
+        org: "Creadores de Sitios",
+        logo: "/assets/creadoresdesitios_logo.jpg",
+        body: "Part time, in Tandil. Developed and maintained dynamic web applications with HTML, PHP, JavaScript and MySQL.",
     },
 ];
 

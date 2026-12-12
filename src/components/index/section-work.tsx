@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { projects } from "@/data/projects";
-import ProjectRow from "@/components/projects/project-row";
+import ProjectIndex from "@/components/projects/project-index";
 
 const SHOWN = 6;
 
@@ -12,8 +12,9 @@ export default function SectionWork() {
                 <div className="flex flex-wrap items-end justify-between gap-6">
                     <div>
                         <h2 className="text-4xl leading-[1.1] font-bold tracking-tight md:text-5xl">Selected work</h2>
-                        <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">
-                            Client platforms and my own products.
+                        <p className="mt-4 max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground">
+                            Client platforms and products from Nebula Solutions, the studio I co&#8209;founded, and
+                            a few of my own.
                         </p>
                     </div>
                     <Link href="/projects" className="pill pill-line">
@@ -22,11 +23,9 @@ export default function SectionWork() {
                     </Link>
                 </div>
 
-                <ul className="mt-12 border-t border-border">
-                    {projects.slice(0, SHOWN).map((project) => (
-                        <ProjectRow key={project.slug} project={project} />
-                    ))}
-                </ul>
+                <div className="mt-12">
+                    <ProjectIndex projects={projects.slice(0, SHOWN)} />
+                </div>
             </div>
         </section>
     );

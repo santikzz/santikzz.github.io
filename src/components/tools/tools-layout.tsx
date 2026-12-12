@@ -1,24 +1,23 @@
 import type { ReactNode } from "react";
-import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { tools } from "@/data/tools";
 import { cn } from "@/lib/utils";
 import SectionLabel from "@/components/index/section-label";
+import Seo from "@/components/seo";
 
 type Props = {
     title: string;
+    description: string;
     children: ReactNode;
 };
 
-export default function ToolsLayout({ title, children }: Props) {
+export default function ToolsLayout({ title, description, children }: Props) {
     const router = useRouter();
 
     return (
         <>
-            <Head>
-                <title>{`${title} - Santiago Bugnón`}</title>
-            </Head>
+            <Seo title={title} description={description} />
 
             <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-32 pb-16 md:pt-36 md:pb-20">
                 <SectionLabel label="Tools" />

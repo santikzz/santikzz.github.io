@@ -1,37 +1,70 @@
+import { Fragment } from "react";
 import Image from "next/image";
-import { Braces, Briefcase, Building2, ShieldCheck } from "lucide-react";
 import { experience } from "@/data/experience";
 
-// names and their simpleicons.org slugs
-const stack = [
-    ["Laravel", "laravel"],
-    ["React", "react"],
-    ["Next.js", "nextdotjs"],
-    ["TypeScript", "typescript"],
-    ["PHP", "php"],
-    ["Python", "python"],
-    ["Tailwind CSS", "tailwindcss"],
-    ["Node.js", "nodedotjs"],
-    ["PostgreSQL", "postgresql"],
-    ["MySQL", "mysql"],
-    ["Redis", "redis"],
+// each group is a label and its entries: a name and its simpleicons.org slug
+const stack: [string, string[][]][] = [
+    [
+        "Languages",
+        [
+            ["TypeScript", "typescript"],
+            ["PHP", "php"],
+            ["Python", "python"],
+            ["Rust", "rust"],
+            ["Go", "go"],
+            ["C++", "cplusplus"],
+        ],
+    ],
+    [
+        "Web",
+        [
+            ["Laravel", "laravel"],
+            ["React", "react"],
+            ["Next.js", "nextdotjs"],
+            ["Inertia", "inertia"],
+            ["TanStack", "tanstack"],
+            ["Tailwind CSS", "tailwindcss"],
+            ["shadcn/ui", "shadcnui"],
+            ["Node.js", "nodedotjs"],
+            ["Expo", "expo"],
+        ],
+    ],
+    [
+        "Data",
+        [
+            ["PostgreSQL", "postgresql"],
+            ["MySQL", "mysql"],
+            ["Redis", "redis"],
+            ["Meilisearch", "meilisearch"],
+            ["Stripe", "stripe"],
+            ["Mercado Pago", "mercadopago"],
+        ],
+    ],
+    [
+        "Infrastructure",
+        [
+            ["Docker", "docker"],
+            ["Linux", "linux"],
+            ["Ubuntu", "ubuntu"],
+            ["Nginx", "nginx"],
+            ["Caddy", "caddy"],
+            ["Proxmox", "proxmox"],
+            ["Cloudflare", "cloudflare"],
+            ["Grafana", "grafana"],
+        ],
+    ],
+    [
+        "Tooling",
+        [
+            ["Git", "git"],
+            ["GitHub", "github"],
+            ["GitHub Actions", "githubactions"],
+            ["Wireshark", "wireshark"],
+            ["Claude Code", "claude"],
+            ["MCP", "modelcontextprotocol"],
+        ],
+    ],
 ];
-const infra = [
-    ["Docker", "docker"],
-    ["Linux", "linux"],
-    ["Ubuntu", "ubuntu"],
-    ["Nginx", "nginx"],
-    ["Caddy", "caddy"],
-    ["Proxmox", "proxmox"],
-    ["Cloudflare", "cloudflare"],
-    ["Grafana", "grafana"],
-    ["Git", "git"],
-    ["GitHub", "github"],
-    ["Wireshark", "wireshark"],
-];
-
-// one icon per role, in the order of the experience list
-const roleIcons = [Building2, Braces, ShieldCheck];
 
 const dash = (text: string) => text.replace(/\s+-\s+/, " – ");
 const linkClass = "text-foreground underline decoration-border transition-colors hover:decoration-foreground";
@@ -73,7 +106,7 @@ export default function SectionAbout() {
 
                     <div className="mt-8 max-w-[65ch] space-y-4 text-lg leading-relaxed text-muted-foreground">
                         <p>
-                            Full stack engineer with +10 years shipping production software: backend services,
+                            Full stack engineer with +6 years shipping production software: backend services,
                             APIs, UI, and the infrastructure underneath. I studied Systems Engineering at{" "}
                             <a href="http://unicen.edu.ar/" target="_blank" rel="noreferrer" className={linkClass}>
                                 UNICEN
@@ -97,33 +130,40 @@ export default function SectionAbout() {
 
                     <h3 className="mt-16 text-sm font-semibold">Experience</h3>
                     <ol className="mt-4 border-t border-border">
-                        {experience.map((item, i) => {
-                            const Icon = roleIcons[i] ?? Briefcase;
-                            return (
-                                <li key={item.role} className="flex gap-4 border-b border-border py-5">
-                                    <Icon className="mt-1 size-5 shrink-0 text-muted-foreground" />
-                                    <div className="min-w-0 flex-1">
-                                        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                                            <p className="font-semibold">
-                                                {item.role}
-                                                <span className="font-normal text-muted-foreground"> · {item.org}</span>
-                                            </p>
-                                            <span className="text-sm text-amber tabular-nums">{dash(item.period)}</span>
-                                        </div>
-                                        <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-muted-foreground">
-                                            {item.body}
-                                        </p>
+                        {experience.map((item) => (
+                            <li key={item.org} className="flex gap-4 border-b border-border py-5">
+                                <Image
+                                    src={item.logo}
+                                    alt=""
+                                    width={40}
+                                    height={40}
+                                    className="size-10 shrink-0 rounded-md ring-1 ring-border"
+                                />
+                                <div className="min-w-0 flex-1">
+                                    <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-0.5">
+                                        <p className="font-semibold">{item.org}</p>
+                                        <p className="text-muted-foreground">{item.role}</p>
                                     </div>
-                                </li>
-                            );
-                        })}
+                                    <p className="mt-0.5 text-sm text-amber tabular-nums">{dash(item.period)}</p>
+                                    <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-muted-foreground">
+                                        {item.body}
+                                    </p>
+                                </div>
+                            </li>
+                        ))}
                     </ol>
 
                     <h3 className="mt-12 text-sm font-semibold">Stack</h3>
-                    <div className="mt-4 space-y-5 border-y border-border py-5 text-sm">
-                        <StackList items={stack} />
-                        <StackList items={infra} />
-                    </div>
+                    <dl className="mt-4 grid gap-x-8 gap-y-2 border-y border-border py-5 text-sm sm:grid-cols-[7rem_1fr] sm:gap-y-5">
+                        {stack.map(([label, items]) => (
+                            <Fragment key={label}>
+                                <dt className="text-muted-foreground not-first:mt-3 sm:not-first:mt-0">{label}</dt>
+                                <dd>
+                                    <StackList items={items} />
+                                </dd>
+                            </Fragment>
+                        ))}
+                    </dl>
                 </div>
             </div>
         </section>
