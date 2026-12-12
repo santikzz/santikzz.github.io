@@ -1,44 +1,63 @@
-import { Mail } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/icons";
+import Link from "next/link";
+import Signature from "@/components/signature";
+
+const pages = [
+    { href: "/projects", label: "Work" },
+    { href: "/tools", label: "Tools" },
+    { href: "/blog", label: "Writing" },
+    { href: "/#about", label: "About" },
+];
+
+const elsewhere = [
+    { href: "https://github.com/santikzz", label: "GitHub" },
+    { href: "https://www.linkedin.com/in/santiago-bugnon", label: "LinkedIn" },
+    { href: "https://www.npmjs.com/~santikzz", label: "npm" },
+    { href: "mailto:hello@santikzz.dev", label: "hello@santikzz.dev" },
+];
+
+const linkClass = "text-sm text-muted-foreground transition-colors hover:text-foreground";
 
 export default function Footer() {
     return (
-        <footer className="border-t border-border mt-24">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-                <div>
-                    <p className="  text-sm font-medium text-foreground">Santiago Bugnón</p>
-                    <p className="mt-1   text-xs text-muted-foreground">
-                        Tandil, Argentina · {new Date().getFullYear()}
+        <footer className="border-t border-border">
+            <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-12 lg:px-8">
+                <div className="md:col-span-6">
+                    <Signature className="w-44 text-foreground" />
+                    <p className="mt-6 text-sm text-muted-foreground">
+                        Santiago Bugnón · Tandil, Argentina · {new Date().getFullYear()}
                     </p>
                 </div>
 
-                <div className="flex items-center gap-4">
-                    <a
-                        href="https://github.com/santikzz"
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label="GitHub"
-                        className="text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                        <GithubIcon className="h-4 w-4" />
-                    </a>
-                    <a
-                        href="https://www.linkedin.com/in/santiago-Bugnón"
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label="LinkedIn"
-                        className="text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                        <LinkedinIcon className="h-4 w-4" />
-                    </a>
-                    <a
-                        href="mailto:hello@santikzz.dev"
-                        aria-label="Email"
-                        className="text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                        <Mail className="h-4 w-4" />
-                    </a>
-                </div>
+                <nav aria-label="Pages" className="md:col-span-3">
+                    <h2 className="text-sm font-semibold text-foreground">Pages</h2>
+                    <ul className="mt-4 space-y-3">
+                        {pages.map((link) => (
+                            <li key={link.href}>
+                                <Link href={link.href} className={linkClass}>
+                                    {link.label}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+
+                <nav aria-label="Elsewhere" className="md:col-span-3">
+                    <h2 className="text-sm font-semibold text-foreground">Elsewhere</h2>
+                    <ul className="mt-4 space-y-3">
+                        {elsewhere.map((link) => (
+                            <li key={link.href}>
+                                <a
+                                    href={link.href}
+                                    target={link.href.startsWith("http") ? "_blank" : undefined}
+                                    rel={link.href.startsWith("http") ? "noreferrer" : undefined}
+                                    className={linkClass}
+                                >
+                                    {link.label}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
             </div>
         </footer>
     );

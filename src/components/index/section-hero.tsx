@@ -1,66 +1,121 @@
-import Image from "next/image";
-import { Mail } from "lucide-react";
-import { GithubIcon, LinkedinIcon, NpmIcon } from "@/components/icons";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowRight, Mail, Pause, Play } from "lucide-react";
+import Glass from "@/components/glass";
+import Signature from "@/components/signature";
 
-const socials = [
-    { href: "https://github.com/santikzz", label: "GitHub", Icon: GithubIcon },
-    { href: "https://www.linkedin.com/in/santiago-Bugnón", label: "LinkedIn", Icon: LinkedinIcon },
-    { href: "https://www.npmjs.com/~santikzz", label: "npm", Icon: NpmIcon },
-    { href: "mailto:hello@santikzz.dev", label: "Email", Icon: Mail },
-];
+// the second half of the sentence is the bright one
+const quiet = ["I", "build", "software", "that", "scales"];
+const bright = ["and", "break", "the", "kind", "that", "doesn’t"];
+
+const EASE = [0.23, 1, 0.32, 1] as const;
+
+function Words({ words, offset }: { words: string[]; offset: number }) {
+    return words.map((word, i) => (
+        <span key={i}>
+            <motion.span
+                data-motion
+                className="inline-block"
+                initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{ duration: 0.7, delay: 0.35 + (offset + i) * 0.06, ease: EASE }}
+            >
+                {word}
+            </motion.span>{" "}
+        </span>
+    ));
+}
 
 export default function SectionHero() {
+    const reduceMotion = useReducedMotion();
+    const videoRef = useRef<HTMLVideoElement>(null);
+    const [playing, setPlaying] = useState(false);
+
+    // the scene only moves when the visitor allows motion
+    useEffect(() => {
+        if (reduceMotion) return;
+        videoRef.current?.play().catch(() => {});
+    }, [reduceMotion]);
+
+    const toggle = () => {
+        const video = videoRef.current;
+        if (!video) return;
+        if (video.paused) video.play().catch(() => {});
+        else video.pause();
+    };
+
     return (
-        <section className="bg-background border-b border-border overflow-hidden">
-            <div className="mx-auto max-w-7xl grid md:grid-cols-12 md:min-h-[calc(100svh-3.5rem)]">
+        <section className="relative isolate overflow-hidden bg-background">
+            <video
+                ref={videoRef}
+                className="absolute inset-0 -z-20 size-full object-cover object-[62%_50%]"
+                poster="/assets/hero/dusk.jpg"
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-hidden
+                onPlay={() => setPlaying(true)}
+                onPause={() => setPlaying(false)}
+            >
+                <source src="/assets/hero/dusk.mp4" type="video/mp4" />
+            </video>
+            {/* scrim: keeps the text readable on the bright sky, and leaves the lower corner open for the glass */}
+            <div className="absolute inset-0 -z-10 bg-linear-to-b from-[#14130f]/90 via-[#14130f]/55 to-transparent to-65% md:bg-[radial-gradient(ellipse_78%_82%_at_0%_42%,rgb(20_19_15/0.92)_0%,rgb(20_19_15/0.62)_48%,transparent_74%)]" />
 
-                <div className="md:col-span-6 order-2 md:order-1 flex flex-col justify-center px-4 sm:px-6 lg:px-8 pb-16 md:py-24">
+            <div className="mx-auto flex min-h-svh max-w-7xl flex-col justify-start px-6 pt-32 pb-24 md:justify-center md:pt-28 lg:px-8">
+                <div className="max-w-2xl">
+                    <Signature draw className="w-48 text-[#f1eadb] sm:w-60" />
 
-                    <img
-                        src="/assets/signature.png"
-                        alt="Santiago Bugnón"
-                        className="object-contain"
-                    />
+                    <h1 className="mt-8 font-display text-[clamp(2.5rem,min(6.4vw,9.6vh),5.5rem)] leading-[1.02] tracking-[-0.02em]">
+                        <span className="block text-balance text-[#b9ae9a]">
+                            <Words words={quiet} offset={0} />
+                        </span>
+                        <span className="block text-balance text-[#f6efe1]">
+                            <Words words={bright} offset={quiet.length} />
+                        </span>
+                    </h1>
 
-                    <h2 className="mt-6 text-primary font-heading font-bold text-2xl"><span className="text-white">I'm</span> Santiago Bugnón</h2>
+                    <motion.div
+                        data-motion
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.7, delay: 0.8, ease: EASE }}
+                    >
+                        <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#ded5c3]">
+                            <strong className="font-semibold text-white">Santiago Bugnón.</strong>{" "}
+                            Full stack engineer, co-founder &amp; CTO at Nebula Solutions, and independent security
+                            researcher.
+                        </p>
 
-                    <p className="mt-2 text-lg text-muted-foreground leading-relaxed max-w-md">
-                        Full stack engineer,{" "}
-                        <span className="text-foreground">co-founder &amp; CTO at Nebula Solutions</span>, and
-                        independent security researcher. I build software that scales and break the kind that
-                        doesn&apos;t.
-                    </p>
-
-                    <div className="mt-8 flex items-center gap-2">
-                        {socials.map(({ href, label, Icon }) => (
-                            <a
-                                key={label}
-                                href={href}
-                                target={href.startsWith("http") ? "_blank" : undefined}
-                                rel={href.startsWith("http") ? "noreferrer" : undefined}
-                                aria-label={label}
-                                className="p-2 -ml-2 first:ml-0 text-muted-foreground hover:text-foreground transition-colors"
-                            >
-                                <Icon className="h-5 w-5" />
+                        <div className="mt-8 flex flex-wrap items-center gap-3">
+                            <a href="mailto:hello@santikzz.dev" className="pill pill-primary">
+                                <Mail className="size-4" />
+                                Email me
                             </a>
-                        ))}
-                    </div>
+                            {/* the hero lens: clearer than the nav, so the painting shows through */}
+                            <Glass className="rounded-full bg-[rgb(20_19_15/0.18)] [--glass-blur:8px] [--glass-brightness:0.8]">
+                                <Link href="/projects" className="pill">
+                                    See the work
+                                    <ArrowRight className="size-4" />
+                                </Link>
+                            </Glass>
+                        </div>
+                    </motion.div>
                 </div>
-
-                <div className="md:col-span-6 order-1 md:order-2 relative aspect-4/5 sm:aspect-3/4 md:aspect-auto">
-                    <Image
-                        src="/assets/me-dither.png"
-                        alt="Santiago Bugnón"
-                        fill
-                        priority
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover object-top"
-                    />
-                    <div className="hidden md:block absolute inset-0 bg-linear-to-r from-background to-transparent to-40%" />
-                    <div className="md:hidden absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-background to-transparent" />
-                </div>
-
             </div>
+
+            {!reduceMotion && (
+                <button
+                    type="button"
+                    onClick={toggle}
+                    aria-label={playing ? "Pause the background animation" : "Play the background animation"}
+                    className="absolute right-6 bottom-6 flex size-11 items-center justify-center rounded-full bg-card text-foreground transition-colors hover:bg-accent lg:right-8"
+                >
+                    {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
+                </button>
+            )}
         </section>
     );
 }

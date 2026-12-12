@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T12:00:00Z",
+  "title": "Design System: Santiago Bugnón",
+  "extensions": {
+    "colorMeta": {
+      "varnish": { "role": "neutral", "displayName": "Varnish", "canonical": "#14130f", "tonalRamp": ["#0b0a08", "#14130f", "#1c1a15", "#2f2b23", "#4a4438", "#6e6655", "#a39b8a", "#ece4d4"] },
+      "varnish-raised": { "role": "neutral", "displayName": "Varnish Raised", "canonical": "#1c1a15" },
+      "varnish-secondary": { "role": "neutral", "displayName": "Varnish Secondary", "canonical": "#25221b" },
+      "varnish-muted": { "role": "neutral", "displayName": "Varnish Muted", "canonical": "#211e18" },
+      "varnish-accent": { "role": "neutral", "displayName": "Varnish Accent", "canonical": "#2c2820" },
+      "varnish-hairline": { "role": "neutral", "displayName": "Varnish Hairline", "canonical": "#2f2b23" },
+      "varnish-input": { "role": "neutral", "displayName": "Varnish Input", "canonical": "#37322a" },
+      "portrait-black": { "role": "neutral", "displayName": "Portrait Black", "canonical": "#000000" },
+      "bone": { "role": "neutral", "displayName": "Bone", "canonical": "#ece4d4" },
+      "ash": { "role": "neutral", "displayName": "Ash", "canonical": "#a39b8a" },
+      "lapis": { "role": "primary", "displayName": "Lapis", "canonical": "#2f55d4", "tonalRamp": ["#101d4a", "#1a2e78", "#2443a6", "#2f55d4", "#3d63e6", "#5d7ef0", "#7d98f5", "#c3cffa"] },
+      "lapis-hover": { "role": "primary", "displayName": "Lapis Lit", "canonical": "#3d63e6" },
+      "lapis-ink": { "role": "primary", "displayName": "Lapis Ink", "canonical": "#f6f1e6" },
+      "lapis-ring": { "role": "primary", "displayName": "Lapis Ring", "canonical": "#7d98f5" },
+      "amber": { "role": "secondary", "displayName": "Amber", "canonical": "#d9922e", "tonalRamp": ["#3d2405", "#5e3708", "#8a4f0c", "#b06f1c", "#d9922e", "#e5ab58", "#efc68b", "#f8e5c6"] },
+      "amber-deep": { "role": "secondary", "displayName": "Burnt Amber", "canonical": "#8a4f0c" },
+      "parchment": { "role": "neutral", "displayName": "Parchment", "canonical": "#e9e1d2", "tonalRamp": ["#1b1a16", "#585245", "#8f8672", "#cdc2ad", "#ddd3c0", "#e9e1d2", "#f2ecdf", "#faf7f0"] },
+      "parchment-raised": { "role": "neutral", "displayName": "Parchment Raised", "canonical": "#f2ecdf" },
+      "parchment-muted": { "role": "neutral", "displayName": "Parchment Muted", "canonical": "#ddd3c0" },
+      "parchment-hairline": { "role": "neutral", "displayName": "Parchment Hairline", "canonical": "#cdc2ad" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#1b1a16" },
+      "ink-muted": { "role": "neutral", "displayName": "Ink Muted", "canonical": "#585245" },
+      "sky-ink": { "role": "neutral", "displayName": "Sky Ink", "canonical": "#f6efe1" },
+      "sky-ink-quiet": { "role": "neutral", "displayName": "Sky Ink Quiet", "canonical": "#b9ae9a" },
+      "sky-ink-lead": { "role": "neutral", "displayName": "Sky Ink Lead", "canonical": "#ded5c3" },
+      "glass-ink": { "role": "neutral", "displayName": "Glass Ink", "canonical": "#f1eadb" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The hero headline only, in Sorts Mill Goudy: quiet first half and bright second half." },
+      "page-title": { "displayName": "Page Title", "purpose": "The title of an inner page; 3rem on mobile, 4.5rem from md." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles; 2.25rem on mobile, 3rem from md. Contact, project and post titles rise to 3.75rem." },
+      "subhead": { "displayName": "Subhead", "purpose": "Group titles on inner pages; 1.875rem on mobile, 2.25rem from md." },
+      "post-heading": { "displayName": "Post heading", "purpose": "Section headings inside a post body; 1.875rem." },
+      "title": { "displayName": "Title", "purpose": "Post titles in the post list." },
+      "row-title": { "displayName": "Row Title", "purpose": "Project, tool, package and role names in rows." },
+      "wordmark": { "displayName": "Wordmark", "purpose": "The name in the nav pill." },
+      "lead": { "displayName": "Lead", "purpose": "The sentence under a headline." },
+      "body": { "displayName": "Body", "purpose": "Summaries, capped at 65ch." },
+      "prose": { "displayName": "Prose", "purpose": "Post bodies at 68ch." },
+      "control": { "displayName": "Control", "purpose": "Pill labels." },
+      "label": { "displayName": "Label", "purpose": "Sentence-case caption over a list and footer column titles." },
+      "meta": { "displayName": "Meta", "purpose": "Provenance lines and dates, tabular figures." }
+    },
+    "shadows": [
+      { "name": "glass-rim", "value": "inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 -1px 0 rgb(255 255 255 / 0.06), inset 0 0 0 1px rgb(255 255 255 / 0.1)", "purpose": "The light edge of glass. Glass only." },
+      { "name": "glass-float", "value": "0 16px 32px -20px rgb(0 0 0 / 0.7)", "purpose": "Lifts the nav pill off the page. Glass only." },
+      { "name": "glass-material", "value": "background-color: rgb(20 19 15 / 0.28); backdrop-filter: blur(var(--glass-blur, 18px)) saturate(170%) brightness(var(--glass-brightness, 0.62))", "purpose": "Liquid glass on the chrome. Chromium adds an SVG displacement refraction along a 14px rim (strength 36px). Solid #1c1a15 under reduced transparency or without backdrop-filter." },
+      { "name": "glass-hero-lens", "value": "background-color: rgb(20 19 15 / 0.18); --glass-brightness: 0.8", "purpose": "The hero secondary action: a clearer lens so the painting shows through." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Shared ease for presses, the hero entrance and hover nudges." },
+      { "name": "press", "value": "transform: scale(0.97) 160ms", "purpose": "Pill press feedback." },
+      { "name": "hover-fill", "value": "background-color 200ms ease", "purpose": "Pill hover fill on fine pointers only." },
+      { "name": "arrow-nudge", "value": "translate(2px, -2px) 200ms ease-out", "purpose": "Up-right arrow on row hover; the row name underlines at the same time." },
+      { "name": "hero-words", "value": "0.7s each, 0.06s stagger, 0.35s start; from y 14px, blur 6px, opacity 0", "purpose": "Headline words settle after the signature." },
+      { "name": "hero-actions", "value": "0.7s at 0.8s delay; from y 12px, opacity 0", "purpose": "Lead sentence and pills follow the headline." },
+      { "name": "signature-write", "value": "1100 viewBox units/s, 0.07s lift, ease cubic-bezier(0.45, 0, 0.55, 1), 0.25s start", "purpose": "The signature writes itself stroke by stroke in the hero." },
+      { "name": "reduced-motion", "value": "MotionConfig reducedMotion=user; no-JS style forces data-motion elements complete", "purpose": "Everything shows already drawn; the hero video does not play and the pause control is hidden." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Pill",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action per view: email, with a leading mail icon.",
+      "html": "<a class=\"ds-pill ds-pill-primary\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/></svg>Email me</a>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 3rem; padding: 0 1.5rem; border-radius: 9999px; font-family: 'Satoshi', ui-sans-serif, system-ui, sans-serif; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; text-decoration: none; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease, border-color 200ms ease; } .ds-pill:active { transform: scale(0.97); } .ds-pill:focus-visible { outline: 2px solid #7d98f5; outline-offset: 3px; } .ds-pill-primary { background: #2f55d4; color: #f6f1e6; } .ds-pill-primary:hover { background: #3d63e6; }"
+    },
+    {
+      "name": "Line Pill",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary navigation such as All projects and All posts, with a trailing arrow.",
+      "html": "<a class=\"ds-pill-line\" href=\"#\">All 10 projects<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-pill-line { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 3rem; padding: 0 1.5rem; border-radius: 9999px; border: 1px solid #2f2b23; background: #14130f; color: #ece4d4; font-family: 'Satoshi', ui-sans-serif, system-ui, sans-serif; font-size: 0.9375rem; font-weight: 600; text-decoration: none; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease; } .ds-pill-line:hover { background: #211e18; } .ds-pill-line:active { transform: scale(0.97); } .ds-pill-line:focus-visible { outline: 2px solid #7d98f5; outline-offset: 3px; }"
+    },
+    {
+      "name": "Glass Nav Pill",
+      "kind": "nav",
+      "refersTo": "nav-pill",
+      "description": "Floating liquid-glass navigation with a Satoshi wordmark; the active link carries an amber underline.",
+      "html": "<header class=\"ds-nav-wrap\"><div class=\"ds-nav\"><a class=\"ds-nav-name\" href=\"#\">Santiago Bugnón</a><nav class=\"ds-nav-links\"><a href=\"#\" aria-current=\"page\">Work</a><a href=\"#\">Tools</a><a href=\"#\">Writing</a><a href=\"#\">About</a></nav><a class=\"ds-nav-cta\" href=\"#\">Email me</a></div></header>",
+      "css": ".ds-nav-wrap { padding: 1rem; background: linear-gradient(135deg, #6b4a2a, #2a2418); } .ds-nav { max-width: 48rem; margin: 0 auto; height: 3.5rem; display: flex; align-items: center; justify-content: space-between; padding: 0 0.5rem 0 1.5rem; border-radius: 9999px; background: rgb(20 19 15 / 0.28); color: #f1eadb; -webkit-backdrop-filter: blur(18px) saturate(170%) brightness(0.62); backdrop-filter: blur(18px) saturate(170%) brightness(0.62); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 -1px 0 rgb(255 255 255 / 0.06), inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 16px 32px -20px rgb(0 0 0 / 0.7); } .ds-nav-name { font-family: 'Satoshi', ui-sans-serif, sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1; color: #fff; text-decoration: none; } .ds-nav-links { display: flex; gap: 2rem; } .ds-nav-links a { font-family: 'Satoshi', ui-sans-serif, sans-serif; font-size: 0.875rem; font-weight: 500; color: #e4dccb; text-decoration: none; transition: color 150ms; } .ds-nav-links a:hover { color: #fff; } .ds-nav-links a[aria-current=page] { color: #fff; text-decoration: underline; text-decoration-color: #d9922e; text-decoration-thickness: 2px; text-underline-offset: 8px; } .ds-nav-cta { display: inline-flex; align-items: center; height: 2.5rem; padding: 0 1.25rem; border-radius: 9999px; background: #2f55d4; color: #f6f1e6; font-family: 'Satoshi', sans-serif; font-size: 0.875rem; font-weight: 600; text-decoration: none; } .ds-nav-cta:hover { background: #3d63e6; } @media (prefers-reduced-transparency: reduce) { .ds-nav { background: #1c1a15; backdrop-filter: none; -webkit-backdrop-filter: none; } }"
+    },
+    {
+      "name": "Project Row",
+      "kind": "custom",
+      "refersTo": "project-row",
+      "description": "One line per project on a hairline: thumbnail, name and summary, provenance, arrow. On parchment.",
+      "html": "<ul class=\"ds-prows\"><li><a href=\"#\"><span class=\"ds-thumb\"></span><span class=\"ds-prow-text\"><span class=\"ds-prow-title\">Epsilon</span><span class=\"ds-prow-sub\">Anime and manga reader with end-to-end encryption DRM.</span></span><span class=\"ds-meta\">Client <span>·</span> AR <span>·</span> <span class=\"ds-year\">2025</span></span><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a></li></ul>",
+      "css": ".ds-prows { list-style: none; margin: 0; padding: 0 2rem; background: #e9e1d2; color: #1b1a16; border-top: 1px solid #cdc2ad; font-family: 'Satoshi', ui-sans-serif, sans-serif; } .ds-prows a { display: grid; grid-template-columns: 6rem 1fr auto auto; align-items: center; column-gap: 1.5rem; padding: 1rem 0; border-bottom: 1px solid #cdc2ad; color: inherit; text-decoration: none; } .ds-thumb { display: block; aspect-ratio: 16 / 10; border-radius: 9.6px; background: #ddd3c0; box-shadow: 0 0 0 1px #cdc2ad; } .ds-prow-text { min-width: 0; } .ds-prow-title { display: block; font-weight: 600; line-height: 1.375; text-underline-offset: 4px; } .ds-prows a:hover .ds-prow-title { text-decoration: underline; } .ds-prow-sub { display: block; margin-top: 0.125rem; font-size: 0.875rem; line-height: 1.375; color: #585245; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-meta { display: flex; gap: 0.5rem; font-size: 0.875rem; color: #585245; font-variant-numeric: tabular-nums; } .ds-year { color: #8a4f0c; } .ds-prows svg { color: #585245; transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), color 200ms; } .ds-prows a:hover svg { transform: translate(2px, -2px); color: #1b1a16; } .ds-prows a:focus-visible { outline: 2px solid #2f55d4; outline-offset: 3px; }"
+    },
+    {
+      "name": "Tool Row",
+      "kind": "custom",
+      "refersTo": "ledger-row",
+      "description": "Tool or package row led by a 20px line icon, with a nudging arrow. On parchment.",
+      "html": "<div class=\"ds-paper\"><h3 class=\"ds-label\">Live tools</h3><ul class=\"ds-links\"><li><a href=\"#\"><svg class=\"ds-lead\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"13.5\" cy=\"6.5\" r=\".5\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\"/><path d=\"M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z\"/></svg><span class=\"ds-links-text\"><span class=\"ds-links-title\">Color Unifier</span><span class=\"ds-links-sub\">Merge similar shades in an image into one color.</span></span><svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a></li></ul></div>",
+      "css": ".ds-paper { padding: 2rem; background: #e9e1d2; color: #1b1a16; font-family: 'Satoshi', ui-sans-serif, sans-serif; } .ds-label { margin: 0; font-size: 0.875rem; font-weight: 600; } .ds-links { list-style: none; margin: 1rem 0 0; padding: 0; border-top: 1px solid #cdc2ad; } .ds-links a { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #cdc2ad; color: inherit; text-decoration: none; } .ds-lead { flex-shrink: 0; color: #585245; } .ds-links-text { flex: 1; min-width: 0; } .ds-links-title { display: block; font-weight: 600; line-height: 1.375; text-underline-offset: 4px; } .ds-links a:hover .ds-links-title { text-decoration: underline; } .ds-links-sub { display: block; margin-top: 0.125rem; font-size: 0.875rem; line-height: 1.375; color: #585245; } .ds-arrow { flex-shrink: 0; color: #585245; transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), color 200ms; } .ds-links a:hover .ds-arrow { transform: translate(2px, -2px); color: #1b1a16; } .ds-links a:focus-visible { outline: 2px solid #2f55d4; outline-offset: 3px; }"
+    },
+    {
+      "name": "Post Row",
+      "kind": "custom",
+      "refersTo": "post-row",
+      "description": "Dated post entry: amber date column, semibold title, summary, tags. On varnish.",
+      "html": "<ul class=\"ds-posts\"><li><a href=\"#\"><time class=\"ds-date\">Nov 28, 2026</time><span><span class=\"ds-post-title\">Post title</span><span class=\"ds-post-sub\">One or two lines of summary, capped at 65 characters wide.</span><span class=\"ds-post-tags\">laravel, security</span></span></a></li></ul>",
+      "css": ".ds-posts { list-style: none; margin: 0; padding: 0 2rem; background: #14130f; color: #ece4d4; border-top: 1px solid #2f2b23; font-family: 'Satoshi', ui-sans-serif, sans-serif; } .ds-posts a { display: grid; grid-template-columns: 8rem 1fr; column-gap: 2rem; padding: 1.25rem 0; border-bottom: 1px solid #2f2b23; color: inherit; text-decoration: none; } .ds-date { padding-top: 0.25rem; font-size: 0.875rem; color: #d9922e; font-variant-numeric: tabular-nums; } .ds-post-title { display: block; font-size: 1.125rem; font-weight: 600; line-height: 1.375; text-underline-offset: 4px; } .ds-posts a:hover .ds-post-title { text-decoration: underline; } .ds-post-sub { display: block; max-width: 65ch; margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.625; color: #a39b8a; } .ds-post-tags { display: block; margin-top: 0.5rem; font-size: 0.875rem; color: #a39b8a; } .ds-posts a:focus-visible { outline: 2px solid #7d98f5; outline-offset: 3px; }"
+    },
+    {
+      "name": "Experience Row",
+      "kind": "custom",
+      "refersTo": "ledger-row",
+      "description": "Role entry on the black portrait ground: line icon, role and organization, amber period.",
+      "html": "<div class=\"ds-black\"><h3 class=\"ds-label\">Experience</h3><ol class=\"ds-exp\"><li><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/></svg><div><div class=\"ds-exp-head\"><p class=\"ds-exp-role\">Independent Security Researcher<span> · Pentesting</span></p><span class=\"ds-date\">2022 – Present</span></div><p class=\"ds-exp-body\">Web application pentesting and responsible disclosure.</p></div></li></ol></div>",
+      "css": ".ds-black { padding: 2rem; background: #000; color: #ece4d4; font-family: 'Satoshi', ui-sans-serif, sans-serif; } .ds-label { margin: 0; font-size: 0.875rem; font-weight: 600; } .ds-exp { list-style: none; margin: 1rem 0 0; padding: 0; border-top: 1px solid #2f2b23; } .ds-exp li { display: flex; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid #2f2b23; } .ds-exp svg { flex-shrink: 0; margin-top: 0.25rem; color: #a39b8a; } .ds-exp li > div { flex: 1; min-width: 0; } .ds-exp-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; } .ds-exp-role { margin: 0; font-weight: 600; } .ds-exp-role span { font-weight: 400; color: #a39b8a; } .ds-date { font-size: 0.875rem; color: #d9922e; font-variant-numeric: tabular-nums; } .ds-exp-body { margin: 0.5rem 0 0; max-width: 65ch; font-size: 0.875rem; line-height: 1.625; color: #a39b8a; }"
+    },
+    {
+      "name": "Hero Headline",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "The one Goudy line on the site, over the painting: quiet first half, bright second half, behind a varnish scrim.",
+      "html": "<div class=\"ds-hero\"><h1><span class=\"ds-quiet\">I build software that scales</span> <span class=\"ds-bright\">and break the kind that doesn’t</span></h1><p><strong>Santiago Bugnón.</strong> Full stack engineer and security researcher.</p></div>",
+      "css": ".ds-hero { padding: 3rem 2rem; background: radial-gradient(ellipse 78% 82% at 0% 42%, rgb(20 19 15 / 0.92) 0%, rgb(20 19 15 / 0.62) 48%, transparent 74%), linear-gradient(160deg, #8a5a2a, #3a2c1c 60%, #14130f); } .ds-hero h1 { max-width: 42rem; margin: 0; font-family: 'Sorts Mill Goudy', 'Iowan Old Style', Georgia, serif; font-weight: 400; font-size: clamp(2.5rem, 6.4vw, 5.5rem); line-height: 1.02; letter-spacing: -0.02em; } .ds-quiet, .ds-bright { display: block; } .ds-quiet { color: #b9ae9a; } .ds-bright { color: #f6efe1; } .ds-hero p { max-width: 36rem; margin-top: 1.5rem; font-family: 'Satoshi', sans-serif; font-size: 1.125rem; line-height: 1.625; color: #ded5c3; } .ds-hero strong { font-weight: 600; color: #fff; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Varnished Catalogue",
+    "overview": "The site opens on a Romantic dusk painting of the owner's own making: a hooded figure at a laptop, a domed city at the right, warm sky, ASCII shimmer on the paint. A looping video of that painting fills the first viewport, and the headline over it is the one place a book face speaks. The rest of the site is a catalogue of the record in a clean grotesque, set as compact ruled lists on three grounds: varnish black, parchment, and pure black for the portrait. The painting comes back once, as the sky behind the contact line, so the page closes where it opened.\n\nThe user pinned the direction with a reference site (obscura.website) and two of his own images. The reference sets composition, rhythm and finish only. Type, copy, pictures and code belong to this site. Lists are dense on purpose: one line per item on a hairline, so projects, tools, packages and posts can grow without a redesign. Sections stay calm around them, with wide margins and one idea each. Color appears in two small, fixed roles (lapis for the one action, amber for time) and nowhere else.\n\nThe varnish ground is the base. The `dark` class sits on the html element for every page. A section becomes parchment through the `paper` class, which re-scopes the color tokens for everything inside it. The about section sits on pure black so the portrait has no edge. The site gives its full content as HTML without JavaScript.",
+    "keyCharacteristics": [
+      "Three grounds: varnish, parchment through the `paper` class, and pure black for the portrait section only.",
+      "Sorts Mill Goudy for the hero headline only; Satoshi bold and semibold for every other heading, title and control.",
+      "Compact one-line rows on hairlines, each led by a thumbnail, an icon or a date.",
+      "Lucide line icons in the muted text color lead rows and sit inside pills.",
+      "Lapis blue marks the one primary action; amber marks years, dates and the active nav link.",
+      "Liquid glass on chrome only: the nav pill, its mobile menu and the hero secondary action.",
+      "One hero entrance; no scroll reveals."
+    ],
+    "rules": [
+      { "name": "The One Action Rule", "body": "Lapis fills one control per view: the email action. Every other control is a line pill, a text link, an icon button or glass.", "section": "colors" },
+      { "name": "The Amber Is Time Rule", "body": "Amber marks a year, a date or the current page, and nothing else. It never fills a surface.", "section": "colors" },
+      { "name": "The Solid Ground Rule", "body": "Backgrounds are solid tokens. No pastel colors, no emojis, and no translucent or low-opacity color as a background. The user approved exactly two exceptions for this project: liquid glass on the chrome (nav pill, mobile menu, hero secondary action), and a scrim over a picture to keep text readable.", "section": "colors" },
+      { "name": "The Paper Scope Rule", "body": "Do not hand-pick light colors for a light section. Add the `paper` class and let the re-scoped tokens do the work.", "section": "colors" },
+      { "name": "The Black Is For The Portrait Rule", "body": "Pure black is the ground of the portrait section only. Every other dark section is varnish.", "section": "colors" },
+      { "name": "The One Serif Rule", "body": "Sorts Mill Goudy appears in the hero headline and nowhere else. Every other heading, title, wordmark and list entry is Satoshi. No italic headings.", "section": "typography" },
+      { "name": "The Sentence Case Rule", "body": "Labels are short, sentence case and weight 600. No uppercase, no letter-spaced captions, no label placed above a display heading.", "section": "typography" },
+      { "name": "The Chrome Only Rule", "body": "Glass appears on the nav pill, its mobile menu and the hero secondary action. Content never sits on glass. The hero pause control is a solid button.", "section": "elevation" },
+      { "name": "The Scrim Rule", "body": "A picture with text on it gets a varnish scrim that fades from dense behind the text to clear over the subject. The hero scrim leaves the figure and the dome clear; the contact scrim runs left to right, under a top fade from the varnish above.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** set the hero headline in Sorts Mill Goudy roman, weight 400, tracking -0.02em, and every other heading in Satoshi bold.",
+      "**Do** use lapis for the single primary action and amber only for years, dates and the current nav link.",
+      "**Do** make a light section with the `paper` class, not with hand-picked colors.",
+      "**Do** list projects, tools, packages and posts as compact one-line rows on hairlines, led by a thumbnail, an icon or a date.",
+      "**Do** use lucide line icons at 16px to 20px in the muted text color.",
+      "**Do** use pill controls: lapis for the one action, line pills for \"see all\" links.",
+      "**Do** keep glass on the chrome and give it a solid fallback for reduced transparency.",
+      "**Do** put a varnish scrim between a picture and any text on it, and keep the subject of the picture clear.",
+      "**Do** show everything complete under reduced motion and without JavaScript."
+    ],
+    "donts": [
+      "**Don't** use pastel colors or emojis anywhere.",
+      "**Don't** use a translucent or low-opacity color as a background. The only exceptions are glass on the chrome and a scrim over a picture.",
+      "**Don't** put glass on cards, sections, rows, text blocks or the pause control.",
+      "**Don't** use Sorts Mill Goudy outside the hero headline, and don't set a heading in italic.",
+      "**Don't** use pure black for any section other than the portrait.",
+      "**Don't** add scroll reveals or a second entrance animation. The hero entrance is the only one.",
+      "**Don't** put a small uppercase or letter-spaced label above a heading.",
+      "**Don't** fill a surface with amber, or use lapis for a second action on the same view.",
+      "**Don't** wrap content in bordered or shadowed cards, or show list items as large plates.",
+      "**Don't** use the light `:root` tokens in globals.css. They belong to the earlier design and this world does not use them.",
+      "**Don't** apply this system to the tool apps under `/tools/*` or the schema-form pages. They keep their own interface and inherit only the dark tokens and the radius."
+    ]
+  }
+}

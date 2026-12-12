@@ -4,41 +4,43 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@layer utilities {
-  @font-face {
-    font-family: 'Google Sans';
-    src: url('/fonts/GoogleSans-Variable.ttf') format('truetype');
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-  }
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/Satoshi-Variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
-  @font-face {
-    font-family: 'ClashGrotesk';
-    src: url('/fonts/ClashGrotesk-Variable.ttf') format('truetype');
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-  }
+@font-face {
+  font-family: 'Sorts Mill Goudy';
+  src: url('/fonts/sorts-mill-goudy-400-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
-  @font-face {
-    font-family: 'Satoshi';
-    src: url('/fonts/Satoshi-Variable.ttf') format('truetype');
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-  }
+@font-face {
+  font-family: 'Sorts Mill Goudy';
+  src: url('/fonts/sorts-mill-goudy-400-latin-ext.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @theme inline {
 
-  --font-clash: 'ClashGrotesk', sans-serif;
-  --font-satoshi: 'Satoshi', sans-serif;
-  --font-sans: 'Google Sans', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-heading: 'Clash Display', sans-serif;
+  --font-sans: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Sorts Mill Goudy', 'Iowan Old Style', Georgia, serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-amber: var(--amber);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -92,7 +94,8 @@
   --border: #e4e4e4;
   --input: #ebebeb;
   --ring: #3f5ec2;
-  --radius: 0rem;
+  --amber: #8a4f0c;
+  --radius: 0.75rem;
   --sidebar: oklch(0.975 0 0);
   --sidebar-foreground: oklch(0.130 0.020 250);
   --sidebar-primary: oklch(0.520 0.220 262);
@@ -103,34 +106,56 @@
   --sidebar-ring: oklch(0.520 0.220 262);
 }
 
+/* varnish: the dark ground of the painting */
 .dark {
-  --background: #000000;
-  --foreground: #ffffff;
-  --card: #181818;
-  --card-foreground: #ededed;
-  --popover: #181818;
-  --popover-foreground: #ffffff;
-  --primary: #3f5ec2;
-  --primary-foreground: #eff6ff;
-  --secondary: #222222;
-  --secondary-foreground: #ebebeb;
-  --muted: #1d1d1d;
-  --muted-foreground: #a4a4a4;
-  --accent: #333333;
-  --accent-foreground: #dbe6f6;
+  --background: #14130f;
+  --foreground: #ece4d4;
+  --card: #1c1a15;
+  --card-foreground: #ece4d4;
+  --popover: #1c1a15;
+  --popover-foreground: #ece4d4;
+  --primary: #2f55d4;
+  --primary-foreground: #f6f1e6;
+  --secondary: #25221b;
+  --secondary-foreground: #ece4d4;
+  --muted: #211e18;
+  --muted-foreground: #a39b8a;
+  --accent: #2c2820;
+  --accent-foreground: #ece4d4;
   --destructive: #ff6467;
   --destructive-foreground: #eff6ff;
-  --border: #242424;
-  --input: #333333;
-  --ring: #3f5ec2;
-  --sidebar: oklch(0.120 0.010 240);
-  --sidebar-foreground: oklch(0.930 0.009 220);
-  --sidebar-primary: oklch(0.640 0.190 260);
-  --sidebar-primary-foreground: oklch(0.090 0.009 240);
-  --sidebar-accent: oklch(0.155 0.014 240);
-  --sidebar-accent-foreground: oklch(0.930 0.009 220);
-  --sidebar-border: oklch(0.200 0.013 240);
-  --sidebar-ring: oklch(0.640 0.190 260);
+  --border: #2f2b23;
+  --input: #37322a;
+  --ring: #7d98f5;
+  --amber: #d9922e;
+  --sidebar: #1c1a15;
+  --sidebar-foreground: #ece4d4;
+  --sidebar-primary: #2f55d4;
+  --sidebar-primary-foreground: #f6f1e6;
+  --sidebar-accent: #25221b;
+  --sidebar-accent-foreground: #ece4d4;
+  --sidebar-border: #2f2b23;
+  --sidebar-ring: #7d98f5;
+}
+
+/* parchment: a light section inside the dark site */
+.dark .paper {
+  --background: #e9e1d2;
+  --foreground: #1b1a16;
+  --card: #f2ecdf;
+  --card-foreground: #1b1a16;
+  --secondary: #ddd3c0;
+  --secondary-foreground: #1b1a16;
+  --muted: #ddd3c0;
+  --muted-foreground: #585245;
+  --accent: #ddd3c0;
+  --accent-foreground: #1b1a16;
+  --border: #cdc2ad;
+  --input: #cdc2ad;
+  --ring: #2f55d4;
+  --amber: #8a4f0c;
+  background-color: var(--background);
+  color: var(--foreground);
 }
 
 @layer base {
@@ -144,5 +169,184 @@
 
   html {
     @apply font-sans;
+    scrollbar-color: #4a4438 #14130f;
+  }
+
+  ::selection {
+    background-color: #2f55d4;
+    color: #f6f1e6;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
   }
 }
+
+@layer components {
+  /* liquid glass, chrome only: the nav, its menu and the hero controls */
+  .glass {
+    --glass-brightness: 0.62;
+    --glass-blur: 18px;
+    position: relative;
+    background-color: rgb(20 19 15 / 0.28);
+    color: #f1eadb;
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%) brightness(var(--glass-brightness));
+    backdrop-filter: blur(var(--glass-blur)) saturate(170%) brightness(var(--glass-brightness));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.3),
+      inset 0 -1px 0 rgb(255 255 255 / 0.06),
+      inset 0 0 0 1px rgb(255 255 255 / 0.1),
+      0 16px 32px -20px rgb(0 0 0 / 0.7);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass {
+      background-color: #1c1a15;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .glass {
+      background-color: #1c1a15;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 3rem;
+    padding: 0 1.5rem;
+    border-radius: 9999px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      transform 160ms var(--ease-out),
+      background-color 200ms ease,
+      border-color 200ms ease;
+  }
+
+  .pill:active {
+    transform: scale(0.97);
+  }
+
+  .pill-primary {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .pill-line {
+    border: 1px solid var(--border);
+    color: var(--foreground);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pill-primary:hover {
+      background-color: #3d63e6;
+    }
+
+    .pill-line:hover {
+      background-color: var(--muted);
+    }
+  }
+
+  /* a post body rendered from markdown */
+  .post-body {
+    max-width: 68ch;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  .post-body > * + * {
+    margin-top: 1.25em;
+  }
+
+  .post-body h2,
+  .post-body h3 {
+    margin-top: 2em;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .post-body h2 {
+    font-size: 1.875rem;
+  }
+
+  .post-body h3 {
+    font-size: 1.125rem;
+  }
+
+  .post-body a {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+
+  .post-body ul,
+  .post-body ol {
+    padding-left: 1.5em;
+  }
+
+  .post-body ul {
+    list-style: disc;
+  }
+
+  .post-body ol {
+    list-style: decimal;
+  }
+
+  .post-body li + li {
+    margin-top: 0.5em;
+  }
+
+  .post-body blockquote {
+    padding-left: 1.25em;
+    border-left: 1px solid var(--border);
+    font-size: 1.125rem;
+    color: var(--muted-foreground);
+  }
+
+  .post-body code {
+    padding: 0.125em 0.375em;
+    border-radius: 0.375rem;
+    background-color: var(--muted);
+    font-family: ui-monospace, monospace;
+    font-size: 0.875em;
+  }
+
+  .post-body pre {
+    overflow-x: auto;
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    background-color: #1c1a15;
+    color: #ece4d4;
+    line-height: 1.6;
+  }
+
+  .post-body pre code {
+    padding: 0;
+    background-color: transparent;
+  }
+
+  .post-body img {
+    border-radius: 0.75rem;
+  }
+
+  .post-body hr {
+    border-color: var(--border);
+  }
+}
+
+
+
+
+

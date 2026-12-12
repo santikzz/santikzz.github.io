@@ -2,11 +2,9 @@ import Head from "next/head";
 import Link from "next/link";
 import type { GetStaticPaths, GetStaticProps } from "next";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { projects, type Project } from "@/data/projects";
-import CountryFlag from "@/components/projects/country-flag";
 import ProjectCarousel, { type CarouselItem } from "@/components/projects/project-carousel";
-import ProjectTypeBadge from "@/components/projects/project-type-badge";
+import ProjectMeta from "@/components/projects/project-meta";
 
 function youtubeEmbedUrl(url: string) {
     const match = url.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/)([\w-]{11})/);
@@ -38,35 +36,22 @@ export default function ProjectDetailPage({ project }: { project: Project }) {
                 <meta name="description" content={project.summary} />
             </Head>
 
-            <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+            <section className="mx-auto max-w-4xl px-6 pt-36 pb-24 md:pt-44 md:pb-32 lg:px-8">
                 <Link
                     href="/projects"
-                    className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                    className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
-                    <ArrowLeft className="h-3 w-3" />
+                    <ArrowLeft className="size-4" />
                     All projects
                 </Link>
 
-                <div className="mt-8 flex flex-wrap items-baseline justify-between gap-3">
-                    <h1 className="font-heading text-3xl sm:text-4xl font-bold text-foreground">
-                        {project.title}
-                    </h1>
-                    <span className="flex items-center gap-2 text-sm text-muted-foreground tabular-nums">
-                        <ProjectTypeBadge type={project.type} />
-                        {project.year}
-                        <CountryFlag code={project.country} className="h-3.5" />
-                    </span>
-                </div>
+                <ProjectMeta project={project} className="mt-8" />
+                <h1 className="mt-3 text-4xl leading-[1.1] font-bold tracking-tight md:text-6xl">
+                    {project.title}
+                </h1>
+                <p className="mt-4 text-sm text-muted-foreground">{project.stack.join(", ")}</p>
 
-                <div className="mt-3 flex flex-wrap gap-1">
-                    {project.stack.map((t) => (
-                        <Badge key={t} variant="secondary" className="text-xs">
-                            {t}
-                        </Badge>
-                    ))}
-                </div>
-
-                <p className="mt-6 text-muted-foreground leading-relaxed">{project.summary}</p>
+                <p className="mt-6 text-lg text-muted-foreground leading-relaxed">{project.summary}</p>
 
                 <div className="mt-6">
                     <ProjectCarousel items={items} title={project.title} />

@@ -15,11 +15,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','${GTM_ID}');`,
                     }}
                 />
-                <link rel="preconnect" href="https://api.fontshare.com" />
                 <link
-                    href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap"
-                    rel="stylesheet"
+                    rel="preload"
+                    href="/fonts/sorts-mill-goudy-400-latin.woff2"
+                    as="font"
+                    type="font/woff2"
+                    crossOrigin="anonymous"
                 />
+                {/* without javascript the entrance animations never run, so show their end state */}
+                <noscript>
+                    <style>{`[data-motion]{opacity:1!important;transform:none!important;filter:none!important;stroke-dasharray:none!important}`}</style>
+                </noscript>
             </Head>
             <body className="antialiased">
                 <noscript>

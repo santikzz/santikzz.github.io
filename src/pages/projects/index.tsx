@@ -1,112 +1,57 @@
-import { useMemo, useState } from "react";
 import Head from "next/head";
-import Link from "next/link";
-import Image from "next/image";
-import { Badge } from "@/components/ui/badge";
 import { projects, type ProjectType } from "@/data/projects";
-import CountryFlag from "@/components/projects/country-flag";
-import ProjectFilters from "@/components/projects/project-filters";
-import ProjectTypeBadge from "@/components/projects/project-type-badge";
-import SectionLabel from "@/components/index/section-label";
+import { cn } from "@/lib/utils";
+import PageHeader from "@/components/layout/page-header";
+import ProjectRow from "@/components/projects/project-row";
 
-const projectTypes: ProjectType[] = ["personal", "client"];
+const groups: { type: ProjectType; title: string; intro: string; paper: boolean }[] = [
+    {
+        type: "client",
+        title: "Client work",
+        intro: "Platforms, products and marketing sites I built or worked on for clients.",
+        paper: true,
+    },
+    {
+        type: "personal",
+        title: "Personal projects",
+        intro: "Products I design, build and run for myself.",
+        paper: false,
+    },
+];
 
 export default function ProjectsPage() {
-    const [activeType, setActiveType] = useState<ProjectType | null>(null);
-    const [activeTags, setActiveTags] = useState<string[]>([]);
-
-    const tags = useMemo(
-        () => [...new Set(projects.flatMap((p) => p.stack))].sort((a, b) => a.localeCompare(b)),
-        []
-    );
-
-    const filtered = useMemo(
-        () =>
-            projects.filter((p) => {
-                if (activeType && p.type !== activeType) return false;
-                if (activeTags.length && !activeTags.some((t) => p.stack.includes(t))) return false;
-                return true;
-            }),
-        [activeType, activeTags]
-    );
-
-    const toggleTag = (tag: string) =>
-        setActiveTags((prev) => (prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]));
-
-    const clearFilters = () => {
-        setActiveType(null);
-        setActiveTags([]);
-    };
-
     return (
         <>
             <Head>
-                <title>Projects - Santiago Bugnón</title>
-                <meta name="description" content="Projects I built or worked on: platforms, products and marketing sites." />
+                <title>Work - Santiago Bugnón</title>
+                <meta
+                    name="description"
+                    content="Projects I built or worked on: platforms, products and marketing sites."
+                />
             </Head>
 
-            <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-20">
-                <SectionLabel label="Projects" />
+            <PageHeader title="Work">
+                Projects I built or worked on: platforms, products and marketing sites.
+            </PageHeader>
 
-                <ProjectFilters
-                    types={projectTypes}
-                    tags={tags}
-                    activeType={activeType}
-                    activeTags={activeTags}
-                    onTypeChange={setActiveType}
-                    onTagToggle={toggleTag}
-                    onClear={clearFilters}
-                />
-
-                <div className="divide-y divide-border">
-                    {filtered.map((p) => (
-                        <Link
-                            key={p.slug}
-                            href={`/projects/${p.slug}`}
-                            className="group py-5 flex gap-5 items-start"
-                        >
-                            {/* thumbnail */}
-                            <div className="shrink-0 w-24 h-16 sm:w-40 sm:h-24 relative overflow-hidden bg-muted">
-                                <Image
-                                    src={p.image}
-                                    alt={p.title}
-                                    fill
-                                    className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                                    sizes="(max-width: 640px) 96px, 160px"
-                                />
-                            </div>
-
-                            {/* content */}
-                            <div className="flex-1 min-w-0">
-                                <div className="flex items-start justify-between gap-3">
-                                    <h3 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors leading-snug">
-                                        {p.title}
-                                    </h3>
-                                    <span className="flex items-center gap-2 shrink-0 text-xs text-muted-foreground tabular-nums pt-px">
-                                        <ProjectTypeBadge type={p.type} />
-                                        {p.year}
-                                        <CountryFlag code={p.country} />
-                                    </span>
-                                </div>
-                                <p className="mt-1 text-xs text-muted-foreground leading-relaxed line-clamp-2">
-                                    {p.summary}
-                                </p>
-                                <div className="mt-2 flex flex-wrap gap-1">
-                                    {p.stack.map((t) => (
-                                        <Badge key={t} variant="secondary" className="text-xs">
-                                            {t}
-                                        </Badge>
-                                    ))}
-                                </div>
-                            </div>
-                        </Link>
-                    ))}
-                </div>
-
-                {filtered.length === 0 && (
-                    <p className="py-8 text-xs text-muted-foreground">No projects match these filters.</p>
-                )}
-            </section>
+            {groups.map((group) => {
+                const items = projects.filter((project) => project.type === group.type);
+                return (
+                    <section key={group.type} className={cn(group.paper && "paper")}>
+                        <div className="mx-auto max-w-7xl px-6 py-16 md:py-24 lg:px-8">
+                            <h2 className="text-3xl leading-[1.1] font-bold tracking-tight md:text-4xl">
+                                {group.title}
+                            </h2>
+                            <p className="mt-3 max-w-md leading-relaxed text-muted-foreground">{group.intro}</p>
+                            <ul className="mt-8 border-t border-border">
+                                {items.map((project) => (
+                                    <ProjectRow key={project.slug} project={project} />
+                                ))}
+                            </ul>
+                        </div>
+                    </section>
+                );
+            })}
         </>
     );
 }

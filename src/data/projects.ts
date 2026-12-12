@@ -15,6 +15,8 @@ export type Project = {
     description: string;
     stack: string[];
     image: string;
+    /** css object-position for the home plate, when the default crop cuts the subject */
+    imagePosition?: string;
     images?: string[];
     video?: string;
     youtube?: string;
@@ -109,6 +111,7 @@ export const projects: Project[] = [
             "Platform for digital signatures and document management. Real-time chat, automated staff workflows and Stripe & Square integration for invoicing and subscriptions.",
         stack: ["React", "Laravel", "MySQL", "Stripe", "Square"],
         image: "/assets/screenshots/officetaxes_1.jpg",
+        imagePosition: "left top",
     },
     {
         slug: "blucenter",

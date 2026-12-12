@@ -20,7 +20,7 @@ export default function ToolsLayout({ title, children }: Props) {
                 <title>{`${title} - Santiago Bugnón`}</title>
             </Head>
 
-            <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+            <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-32 pb-16 md:pt-36 md:pb-20">
                 <SectionLabel label="Tools" />
 
                 <div className="flex flex-col gap-8 md:flex-row md:gap-12">
