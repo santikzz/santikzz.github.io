@@ -11,21 +11,15 @@ import {
 import {
     Binary,
     Bot,
-    Cable,
     Cloud,
     CloudCog,
-    Cpu,
     Cylinder,
-    HardDrive,
     Landmark,
     MapPin,
     Microscope,
-    Monitor,
     Radar,
     Rocket,
     Route,
-    Server,
-    ShieldCheck,
     Signature,
     Syringe,
     type LucideIcon,
@@ -37,11 +31,9 @@ import type { PcScene } from "./stack-pc";
 type Tool = [name: string, mark: string | LucideIcon];
 
 // each layer stands for one part of the machine
-const layers: { icon: LucideIcon; title: string; part: string; line: string; tools: Tool[] }[] = [
+const layers: { title: string; line: string; tools: Tool[] }[] = [
     {
-        icon: Monitor,
         title: "Frontend",
-        part: "CRT monitor",
         line: "What the user sees and touches.",
         tools: [
             ["TypeScript", "typescript"],
@@ -57,9 +49,7 @@ const layers: { icon: LucideIcon; title: string; part: string; line: string; too
         ],
     },
     {
-        icon: HardDrive,
         title: "Data",
-        part: "Drives",
         line: "Where the records live and how they are found.",
         tools: [
             ["PostgreSQL", "postgresql"],
@@ -70,9 +60,7 @@ const layers: { icon: LucideIcon; title: string; part: string; line: string; too
         ],
     },
     {
-        icon: Cpu,
         title: "Backend",
-        part: "Motherboard",
         line: "The services and APIs that everything runs on.",
         tools: [
             ["Laravel", "laravel"],
@@ -86,9 +74,7 @@ const layers: { icon: LucideIcon; title: string; part: string; line: string; too
         ],
     },
     {
-        icon: Server,
         title: "Infrastructure",
-        part: "Chassis and power",
         line: "The machines underneath, and the pipeline that ships to them.",
         tools: [
             ["Docker", "docker"],
@@ -108,9 +94,7 @@ const layers: { icon: LucideIcon; title: string; part: string; line: string; too
         ],
     },
     {
-        icon: ShieldCheck,
         title: "Security",
-        part: "Case cover",
         line: "How web apps, networks and binaries break.",
         tools: [
             ["Burp Suite", "burpsuite"],
@@ -124,9 +108,7 @@ const layers: { icon: LucideIcon; title: string; part: string; line: string; too
         ],
     },
     {
-        icon: Cable,
         title: "Integrations",
-        part: "Expansion cards",
         line: "Payments, AI models and the services a product connects to.",
         tools: [
             ["Stripe", "stripe"],
@@ -230,7 +212,7 @@ export default function SectionStack() {
                         <h2 className="sr-only">The stack, layer by layer</h2>
                         {/* all six panels share one grid cell, so the cell is as tall as the longest */}
                         <div className="grid">
-                            {layers.map(({ icon: Icon, title, part, line: text, tools }, i) => (
+                            {layers.map(({ title, line: text, tools }, i) => (
                                 <motion.div
                                     key={title}
                                     className={cn("col-start-1 row-start-1", i !== active && "pointer-events-none")}
@@ -244,13 +226,6 @@ export default function SectionStack() {
                                     >
                                         {title}
                                     </motion.h3>
-                                    <motion.p
-                                        variants={line}
-                                        className="mt-3 flex items-center gap-2 text-sm text-muted-foreground md:mt-5"
-                                    >
-                                        <Icon className="size-4" aria-hidden />
-                                        {part}
-                                    </motion.p>
                                     <motion.p
                                         variants={line}
                                         className="mt-4 max-w-md text-base leading-relaxed text-pretty text-muted-foreground md:mt-8 md:text-lg"
