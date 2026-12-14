@@ -27,6 +27,7 @@ const pages = htmlFiles(out).map((file) => {
         title: attribute(html, /<meta property="og:title" content="([^"]*)"/),
         description: attribute(html, /<meta name="description" content="([^"]*)"/),
         noindex: /<meta name="robots" content="[^"]*noindex/.test(html),
+        published: attribute(html, /<meta property="article:published_time" content="([^"]*)"/),
     };
 });
 
@@ -41,11 +42,13 @@ const listed = pages
     .sort((a, b) => a.path.localeCompare(b.path));
 if (!listed.includes(home)) throw new Error("seo-files: the home page is not indexable");
 
-// no lastmod: the pages have no reliable change date, and a build date on every URL teaches crawlers to ignore it
+// lastmod only for posts, from their publish date. the other pages have no reliable change date,
+// and a build date on every URL teaches crawlers to ignore it
+const lastmod = (page) => (page.published ? `<lastmod>${page.published}</lastmod>` : "");
 const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...listed.map((page) => `  <url><loc>${page.url}</loc></url>`),
+    ...listed.map((page) => `  <url><loc>${page.url}</loc>${lastmod(page)}</url>`),
     "</urlset>",
 ];
 

@@ -29,6 +29,8 @@ export default function PostPage({ meta, html }: Props) {
                 headline: meta.title,
                 description: meta.summary,
                 datePublished: meta.date,
+                dateModified: meta.date,
+                image: absoluteUrl("/og.jpg"),
                 keywords: meta.tags.join(", "),
                 author: personRef,
                 isPartOf: { "@id": `${SITE_URL}/#website` },
