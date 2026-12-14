@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { marked } from "marked";
+import { Marked } from "marked";
+import { bundledLanguages, createHighlighter, type BundledLanguage } from "shiki";
 
 export type PostMeta = {
     slug: string;
@@ -60,7 +61,32 @@ export function getAllPosts(): PostMeta[] {
         .sort((a, b) => b.date.localeCompare(a.date));
 }
 
-export function getPost(slug: string) {
+const theme = "github-dark";
+// swap the theme's own background and text color for the post-body code block colors
+const colorReplacements = { "#24292e": "#1c1a15", "#e1e4e8": "#ece4d4" };
+const highlighterPromise = createHighlighter({ themes: [theme], langs: [] });
+
+// a fence with no language, or one shiki does not know, renders as plain text
+function codeLang(lang?: string): BundledLanguage | "text" {
+    const id = lang?.trim().split(/\s+/)[0] ?? "";
+    return id in bundledLanguages ? (id as BundledLanguage) : "text";
+}
+
+export async function getPost(slug: string) {
     const { meta, content } = readPost(`${slug}.md`);
-    return { meta, html: marked.parse(content, { async: false }) };
+    const highlighter = await highlighterPromise;
+
+    const markdown = new Marked({
+        async: true,
+        walkTokens: async (token) => {
+            if (token.type !== "code") return;
+            const lang = codeLang(token.lang);
+            if (lang !== "text") await highlighter.loadLanguage(lang);
+        },
+        renderer: {
+            code: ({ text, lang }) => highlighter.codeToHtml(text, { lang: codeLang(lang), theme, colorReplacements }),
+        },
+    });
+
+    return { meta, html: await markdown.parse(content) };
 }

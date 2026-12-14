@@ -356,6 +356,43 @@
   .post-body hr {
     border-color: var(--border);
   }
+
+  .post-body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .post-body th,
+  .post-body td {
+    padding: 0.75em 1em 0.75em 0;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .post-body th {
+    font-weight: 600;
+    border-bottom-color: var(--foreground);
+  }
+
+  .post-body td:first-child {
+    font-weight: 500;
+  }
+
+  /* narrow screens scroll the table instead of crushing the columns */
+  @media (max-width: 640px) {
+    .post-body table {
+      display: block;
+      overflow-x: auto;
+    }
+
+    .post-body th,
+    .post-body td {
+      min-width: 9rem;
+    }
+  }
 }
 
 

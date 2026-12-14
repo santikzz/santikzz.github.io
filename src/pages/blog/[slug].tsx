@@ -13,7 +13,7 @@ export const getStaticPaths: GetStaticPaths = async () => ({
 });
 
 export const getStaticProps: GetStaticProps<Props> = async ({ params }) => ({
-    props: getPost(String(params?.slug)),
+    props: await getPost(String(params?.slug)),
 });
 
 export default function PostPage({ meta, html }: Props) {

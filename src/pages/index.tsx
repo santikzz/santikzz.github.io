@@ -79,9 +79,9 @@ export default function Home({ posts }: { posts: PostMeta[] }) {
         <>
             <Seo title={title} description={description} jsonLd={jsonLd} />
             <SectionHero />
-            <SectionWork />
-            <SectionStack />
             <SectionAbout />
+            <SectionStack />
+            <SectionWork />
             <SectionTools />
             {posts.length > 0 && <SectionWriting posts={posts} />}
             <SectionContact />
