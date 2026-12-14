@@ -1,86 +1,8 @@
-import { Fragment } from "react";
 import Image from "next/image";
 import { experience } from "@/data/experience";
 
-// each group is a label and its entries: a name and its simpleicons.org slug
-const stack: [string, string[][]][] = [
-    [
-        "Languages",
-        [
-            ["TypeScript", "typescript"],
-            ["PHP", "php"],
-            ["Python", "python"],
-            ["Rust", "rust"],
-            ["Go", "go"],
-            ["C++", "cplusplus"],
-        ],
-    ],
-    [
-        "Web",
-        [
-            ["Laravel", "laravel"],
-            ["React", "react"],
-            ["Next.js", "nextdotjs"],
-            ["Inertia", "inertia"],
-            ["TanStack", "tanstack"],
-            ["Tailwind CSS", "tailwindcss"],
-            ["shadcn/ui", "shadcnui"],
-            ["Node.js", "nodedotjs"],
-            ["Expo", "expo"],
-        ],
-    ],
-    [
-        "Data",
-        [
-            ["PostgreSQL", "postgresql"],
-            ["MySQL", "mysql"],
-            ["Redis", "redis"],
-            ["Meilisearch", "meilisearch"],
-            ["Stripe", "stripe"],
-            ["Mercado Pago", "mercadopago"],
-        ],
-    ],
-    [
-        "Infrastructure",
-        [
-            ["Docker", "docker"],
-            ["Linux", "linux"],
-            ["Ubuntu", "ubuntu"],
-            ["Nginx", "nginx"],
-            ["Caddy", "caddy"],
-            ["Proxmox", "proxmox"],
-            ["Cloudflare", "cloudflare"],
-            ["Grafana", "grafana"],
-        ],
-    ],
-    [
-        "Tooling",
-        [
-            ["Git", "git"],
-            ["GitHub", "github"],
-            ["GitHub Actions", "githubactions"],
-            ["Wireshark", "wireshark"],
-            ["Claude Code", "claude"],
-            ["MCP", "modelcontextprotocol"],
-        ],
-    ],
-];
-
 const dash = (text: string) => text.replace(/\s+-\s+/, " – ");
 const linkClass = "text-foreground underline decoration-border transition-colors hover:decoration-foreground";
-
-function StackList({ items }: { items: string[][] }) {
-    return (
-        <ul className="flex flex-wrap gap-x-5 gap-y-3">
-            {items.map(([name, slug]) => (
-                <li key={slug} className="flex items-center gap-2">
-                    <img src={`https://cdn.simpleicons.org/${slug}/ece4d4`} alt="" className="size-4" loading="lazy" />
-                    {name}
-                </li>
-            ))}
-        </ul>
-    );
-}
 
 export default function SectionAbout() {
     return (
@@ -152,18 +74,6 @@ export default function SectionAbout() {
                             </li>
                         ))}
                     </ol>
-
-                    <h3 className="mt-12 text-sm font-semibold">Stack</h3>
-                    <dl className="mt-4 grid gap-x-8 gap-y-2 border-y border-border py-5 text-sm sm:grid-cols-[7rem_1fr] sm:gap-y-5">
-                        {stack.map(([label, items]) => (
-                            <Fragment key={label}>
-                                <dt className="text-muted-foreground not-first:mt-3 sm:not-first:mt-0">{label}</dt>
-                                <dd>
-                                    <StackList items={items} />
-                                </dd>
-                            </Fragment>
-                        ))}
-                    </dl>
                 </div>
             </div>
         </section>

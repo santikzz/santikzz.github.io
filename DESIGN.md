@@ -194,7 +194,7 @@ The varnish ground is the base. The `dark` class sits on the html element for ev
 - Lucide line icons in the muted text color lead rows and sit inside pills.
 - Lapis blue marks the one primary action; amber marks years, dates and the active nav link.
 - Liquid glass on chrome only: the nav pill, its mobile menu and the hero secondary action.
-- One hero entrance; no scroll reveals.
+- One hero entrance and one scroll-driven scene (the machine and its stack panel); no scroll reveals.
 
 ## Colors
 
@@ -332,7 +332,7 @@ One picture for the whole list, from lg only: 16:10, 12px radius, hairline ring,
 The same row without a thumbnail: a 20px icon (a lucide icon per tool, the npm or GitHub mark for the rest), the name and a short description, the main language in the muted color, and the arrow. The rows sit in four groups: Tools, Packages, Repositories and Agent skills. Each group has a sentence-case label with one muted line under it.
 
 ### Stack List
-On the black about ground: five labeled lines (Languages, Web, Data, Infrastructure, Tooling). The label is muted, in a 7rem left column from sm; each entry is a 16px simpleicons mark tinted bone and its name.
+The stack lives in the machine section only, one layer per panel. Each entry is a simpleicons mark tinted bone and its name. A tool without a simpleicons mark gets a Lucide line icon in the same size. The about section has no stack list.
 
 ### Post Row
 The date in amber in an 8rem left column, then the title in semibold, a summary capped at 65ch, and the tags as a plain comma list. The home page shows the three latest; the writing page shows all.
@@ -345,6 +345,13 @@ The owner's handwritten signature, traced into SVG strokes. In the hero it write
 
 ### Hero Entrance
 The one choreographed motion on the site. The signature writes first. The headline words then settle in order (0.7s each, 0.06s apart, starting at 0.35s; from 14px lower and 6px blur). The lead and the actions follow at 0.8s. All of it uses the ease-out `cubic-bezier(0.23, 1, 0.32, 1)`. Behind it the two painting layers move apart with the pointer (spring, far layer 12px, near layer 36px) and the scroll (far layer lags, near layer leads). A few small leaves drop from the top of the tree crown and drift on the wind, drawn in warm sunset tones and moving with the near layer. With reduced motion the signature and words show complete, the layers stay still and the leaves are hidden. Without JavaScript everything shows complete.
+
+### Machine Section
+The one scroll-driven scene, between Work and About, on varnish: a sticky viewport in a 400vh section. The machine is at the left (7 columns) and one stack panel is at the right (5 columns). On phones the machine is above the panel.
+
+The machine is a low-poly beige desktop PC with a keyboard and a mouse (three.js, `public/assets/computer.glb`, built by `scripts/build-pc.py` in Blender). The look is a first-generation 3D console: small bevels with smooth shading, pixel textures sampled without filtering (128 texels per meter, 5 bits per channel), and a canvas that renders at half resolution with `image-rendering: pixelated`. With the scroll, on a soft spring, it comes apart in one smooth move: every gap opens together, the upper ones a little ahead (monitor, case cover, expansion cards, drives, motherboard; the chassis, keyboard and mouse stay). The monitor also splits front to back around its picture tube. The machine turns only 0.3 rad over the whole scroll. The CRT shows a shell prompt in green with a blinking cursor. The light is the hero's dusk: warm key from the front left, a low amber fill, a weak lapis rim.
+
+The panel shows one stack layer at a time: Frontend, Data, Backend, Infrastructure, Security, Integrations. Each has a large Satoshi bold title (72px from md), the machine part it stands for with a Lucide icon, one muted sentence, and its tools as bone simpleicons marks with names. When the scroll crosses into the next layer, the lines of the old panel leave fast toward the scroll direction (0.2s, 28px, 6px blur) and the lines of the next settle in order (0.5s each, 0.05s apart, `cubic-bezier(0.23, 1, 0.32, 1)`). Under the panel, six 2px lines on the hairline color fill in bone, one per layer, with the scroll. All six panels are in the HTML. With reduced motion the machine shows apart and still, the cursor does not blink, and the panels cross-fade.
 
 ### Post Body
 Markdown on parchment at 68ch: 1.25em between blocks, Satoshi bold headings, lapis underlined links, muted blockquotes behind a hairline, code blocks on Varnish Raised.
@@ -368,7 +375,7 @@ Markdown on parchment at 68ch: 1.25em between blocks, Satoshi bold headings, lap
 - **Don't** put glass on cards, sections, rows or text blocks.
 - **Don't** use Sorts Mill Goudy outside the hero headline, and don't set a heading in italic.
 - **Don't** use pure black for any section other than the portrait.
-- **Don't** add scroll reveals or a second entrance animation. The hero entrance is the only one.
+- **Don't** add scroll reveals or a second entrance animation. The hero entrance is the only one, and the machine section is the only scroll-driven scene.
 - **Don't** put a small uppercase or letter-spaced label above a heading.
 - **Don't** fill a surface with amber, or use lapis for a second action on the same view.
 - **Don't** wrap content in bordered or shadowed cards, or show list items as large plates.

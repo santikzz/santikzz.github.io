@@ -2,6 +2,7 @@ import type { GetStaticProps } from "next";
 import SectionHero from "@/components/index/section-hero";
 import SectionAbout from "@/components/index/section-about";
 import SectionWork from "@/components/index/section-work";
+import SectionStack from "@/components/index/section-stack";
 import { SectionTools } from "@/components/index/section-tools";
 import SectionWriting from "@/components/index/section-writing";
 import SectionContact from "@/components/index/section-contact";
@@ -79,6 +80,7 @@ export default function Home({ posts }: { posts: PostMeta[] }) {
             <Seo title={title} description={description} jsonLd={jsonLd} />
             <SectionHero />
             <SectionWork />
+            <SectionStack />
             <SectionAbout />
             <SectionTools />
             {posts.length > 0 && <SectionWriting posts={posts} />}

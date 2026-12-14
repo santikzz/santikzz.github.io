@@ -11,13 +11,13 @@ const socials = [
 export default function SectionContact() {
     return (
         <section className="relative isolate overflow-hidden bg-background">
-            {/* the stone angel closes the page */}
+            {/* figures watching the sunset close the page */}
             <Image
-                src="/assets/hero/mosaic.webp"
+                src="/assets/hero/ascii-magic.webp"
                 alt=""
                 fill
                 sizes="100vw"
-                className="-z-20 object-cover object-[60%_10%]"
+                className="-z-20 object-cover object-[50%_40%]"
             />
             <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#14130f]/65 via-[#14130f]/25 to-[#14130f]/35" />
             {/* the picture rises out of the dark ground above it */}
